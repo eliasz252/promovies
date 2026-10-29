@@ -1,0 +1,124 @@
+[2026-10-29T11:08:13.584Z] ===========================================================
+[2026-10-29T11:08:13.586Z] START: Automated Daily Catalog Sync initiated at 2026-10-29T11:08:13.586Z
+[2026-10-29T11:08:13.637Z] Step 1: Fetching discovery feeds with concurrency limit 3...
+[2026-10-29T11:08:14.669Z]   ✓ Fetched trending_tv: 40 items.
+[2026-10-29T11:08:14.881Z]   ✓ Fetched trending_movies: 60 items.
+[2026-10-29T11:08:15.117Z]   ✓ Fetched trending_tv_week: 40 items.
+[2026-10-29T11:08:15.127Z]   ✓ Fetched discover_tv: 40 items.
+[2026-10-29T11:08:15.173Z]   ✓ Fetched now_playing: 60 items.
+[2026-10-29T11:08:15.309Z]   ✓ Fetched top_rated_tv: 40 items.
+[2026-10-29T11:08:15.366Z]   ✓ Fetched upcoming: 60 items.
+[2026-10-29T11:08:15.486Z]   ✓ Fetched top_rated_movies: 40 items.
+[2026-10-29T11:08:15.540Z]   ✓ Fetched popular_tv: 40 items.
+[2026-10-29T11:08:15.541Z] Step 2A: Processing Top 10 Today (New Movies)...
+[2026-10-29T11:08:15.545Z] Step 2B: Processing Featured Pool (New Movies) & fetching stylized title logos...
+[2026-10-29T11:08:15.784Z]   Featured #2 "You Can See Everything" (TMDB 1765072) -> logo: /kjRBwERiGZ4u5ytEatuPY4i8MCB.png
+[2026-10-29T11:08:15.790Z]   Featured #3 "Wildwood" (TMDB 791523) -> logo: /g9MoyXHtNgaR1UC2MoztL80iZl3.png
+[2026-10-29T11:08:15.798Z]   Featured #1 "Hope" (TMDB 1058424) -> logo: /hJG3cSi9z40smOi4Fac07xIlAqZ.png
+[2026-10-29T11:08:16.020Z]   Featured #4 "The Odyssey" (TMDB 1368337) -> logo: /kX6ZX4GL7km04332caiOVapR2lb.png
+[2026-10-29T11:08:16.031Z]   Featured #6 "Clayface" (TMDB 1400940) -> logo: /3NdFVn110FxT266MZ4OeUuleWUp.png
+[2026-10-29T11:08:16.058Z]   Featured #5 "Fall 2: Deadpoint" (TMDB 1101412) -> logo: /zh2WOCt6cXbBuSFrmdUT1vvM9K1.png
+[2026-10-29T11:08:16.059Z] Step 2C: Processing Now Playing...
+[2026-10-29T11:08:16.062Z] Step 2D: Processing Trending TV Shows (Quality Filtered)...
+[2026-10-29T11:08:16.065Z] Step 2E: Processing Upcoming Movies (filtered to next 30 days)...
+[2026-10-29T11:08:16.067Z] Step 2F: Processing Top Rated Movies & Series...
+[2026-10-29T11:08:16.068Z] Step 2G: Processing Trending Movies...
+[2026-10-29T11:08:16.070Z] Step 3: Committing transactional database changes...
+[2026-10-29T11:08:16.075Z] [Dry Run] Transaction rolled back safely without writing to disk.
+[2026-10-29T11:08:16.076Z] FINISH: Sync finished with status "success" in 2.50s.
+[2026-10-29T11:08:16.077Z] SUMMARY: Added=207, Updated=81, Removed=214
+[2026-10-29T11:08:16.078Z]   - featured: Mode=rebuild, Added=6, Updated=0, Removed=6, Active=6
+[2026-10-29T11:08:16.079Z]   - top10: Mode=rebuild, Added=10, Updated=0, Removed=10, Active=10
+[2026-10-29T11:08:16.080Z]   - now_playing: Mode=rebuild, Added=60, Updated=0, Removed=61, Active=60
+[2026-10-29T11:08:16.081Z]   - trending_tv: Mode=rebuild, Added=65, Updated=0, Removed=64, Active=65
+[2026-10-29T11:08:16.082Z]   - upcoming: Mode=upsert_with_soft_delete, Added=7, Updated=2, Removed=19, Active=9
+[2026-10-29T11:08:16.083Z]   - top_rated: Mode=upsert_with_soft_delete, Added=1, Updated=79, Removed=2, Active=80
+[2026-10-29T11:08:16.084Z]   - trending_movies: Mode=rebuild, Added=58, Updated=0, Removed=52, Active=58
+[2026-10-29T11:08:16.085Z] ===========================================================
+
+[2026-10-29T11:16:49.818Z] ===========================================================
+[2026-10-29T11:16:49.821Z] START: Automated Daily Catalog Sync initiated at 2026-10-29T11:16:49.820Z
+[2026-10-29T11:16:49.949Z] Step 1: Fetching discovery feeds with concurrency limit 3...
+[2026-10-29T11:16:51.234Z]   ✓ Fetched trending_movies: 60 items.
+[2026-10-29T11:16:51.302Z]   ✓ Fetched trending_tv: 40 items.
+[2026-10-29T11:16:51.310Z]   ✓ Fetched trending_tv_week: 40 items.
+[2026-10-29T11:16:51.460Z]   ✓ Fetched discover_tv: 40 items.
+[2026-10-29T11:16:51.534Z]   ✓ Fetched now_playing: 60 items.
+[2026-10-29T11:16:51.608Z]   ✓ Fetched top_rated_movies: 40 items.
+[2026-10-29T11:16:51.645Z]   ✓ Fetched top_rated_tv: 40 items.
+[2026-10-29T11:16:51.822Z]   ✓ Fetched upcoming: 60 items.
+[2026-10-29T11:16:51.835Z]   ✓ Fetched popular_tv: 40 items.
+[2026-10-29T11:16:52.044Z]   ✓ Fetched discover_movies_2026: 40 items.
+[2026-10-29T11:16:52.257Z]   ✓ Fetched priority_marquee_movies: 17 items.
+[2026-10-29T11:16:52.304Z]   ✓ Fetched discover_movies_2025: 40 items.
+[2026-10-29T11:16:52.305Z] Step 2A: Processing Top 10 Today (New Movies)...
+[2026-10-29T11:16:52.308Z] Step 2B: Processing Featured Pool (New Movies) & fetching stylized title logos...
+[2026-10-29T11:16:52.455Z]   Featured #3 "You Can See Everything" (TMDB 1765072) -> logo: /kjRBwERiGZ4u5ytEatuPY4i8MCB.png
+[2026-10-29T11:16:52.458Z]   Featured #2 "Hope" (TMDB 1058424) -> logo: /hJG3cSi9z40smOi4Fac07xIlAqZ.png
+[2026-10-29T11:16:52.587Z]   Featured #4 "Wildwood" (TMDB 791523) -> logo: /g9MoyXHtNgaR1UC2MoztL80iZl3.png
+[2026-10-29T11:16:52.595Z]   Featured #1 "Spider-Man: Brand New Day" (TMDB 969681) -> logo: /dGMb0iSnNp7UMAHkKX63Kh6AJvy.png
+[2026-10-29T11:16:52.603Z]   Featured #5 "The Odyssey" (TMDB 1368337) -> logo: /kX6ZX4GL7km04332caiOVapR2lb.png
+[2026-10-29T11:16:52.722Z]   Featured #7 "Fall 2: Deadpoint" (TMDB 1101412) -> logo: /zh2WOCt6cXbBuSFrmdUT1vvM9K1.png
+[2026-10-29T11:16:52.813Z]   Featured #6 "Project Hail Mary" (TMDB 687163) -> logo: /jvqIELbZctv3Jqtcc7Ic5of8vY7.png
+[2026-10-29T11:16:52.836Z]   Featured #8 "Demon Slayer: Kimetsu no Yaiba Infinity Castle" (TMDB 1311031) -> logo: /w3H7PDwwss5SLuMQ8UBrAProasG.png
+[2026-10-29T11:16:52.837Z] Step 2C: Processing Now Playing...
+[2026-10-29T11:16:52.839Z] Step 2D: Processing Trending TV Shows (Quality Filtered)...
+[2026-10-29T11:16:52.842Z] Step 2E: Processing Upcoming Movies (filtered to next 30 days)...
+[2026-10-29T11:16:52.845Z] Step 2F: Processing Top Rated Movies & Series...
+[2026-10-29T11:16:52.850Z] Step 2G: Processing Trending Movies...
+[2026-10-29T11:16:52.853Z] Step 3: Committing transactional database changes...
+[2026-10-29T11:16:52.959Z] ✓ Transaction committed successfully to database.
+[2026-10-29T11:16:52.960Z] FINISH: Sync finished with status "success" in 3.14s.
+[2026-10-29T11:16:52.961Z] SUMMARY: Added=210, Updated=81, Removed=214
+[2026-10-29T11:16:52.962Z]   - featured: Mode=rebuild, Added=8, Updated=0, Removed=6, Active=8
+[2026-10-29T11:16:52.962Z]   - top10: Mode=rebuild, Added=10, Updated=0, Removed=10, Active=10
+[2026-10-29T11:16:52.964Z]   - now_playing: Mode=rebuild, Added=61, Updated=0, Removed=61, Active=61
+[2026-10-29T11:16:52.967Z]   - trending_tv: Mode=rebuild, Added=65, Updated=0, Removed=64, Active=65
+[2026-10-29T11:16:52.968Z]   - upcoming: Mode=upsert_with_soft_delete, Added=7, Updated=2, Removed=19, Active=9
+[2026-10-29T11:16:52.969Z]   - top_rated: Mode=upsert_with_soft_delete, Added=1, Updated=79, Removed=2, Active=80
+[2026-10-29T11:16:52.970Z]   - trending_movies: Mode=rebuild, Added=58, Updated=0, Removed=52, Active=58
+[2026-10-29T11:16:52.971Z] ===========================================================
+
+[2026-10-29T11:20:49.207Z] ===========================================================
+[2026-10-29T11:20:49.209Z] START: Automated Daily Catalog Sync initiated at 2026-10-29T11:20:49.208Z
+[2026-10-29T11:20:49.227Z] Step 1: Fetching discovery feeds with concurrency limit 3...
+[2026-10-29T11:20:49.917Z]   ✓ Fetched trending_tv: 40 items.
+[2026-10-29T11:20:50.021Z]   ✓ Fetched trending_tv_week: 40 items.
+[2026-10-29T11:20:50.056Z]   ✓ Fetched discover_tv: 40 items.
+[2026-10-29T11:20:50.209Z]   ✓ Fetched upcoming: 60 items.
+[2026-10-29T11:20:50.237Z]   ✓ Fetched now_playing: 60 items.
+[2026-10-29T11:20:50.330Z]   ✓ Fetched trending_movies: 60 items.
+[2026-10-29T11:20:50.347Z]   ✓ Fetched top_rated_movies: 40 items.
+[2026-10-29T11:20:50.456Z]   ✓ Fetched top_rated_tv: 40 items.
+[2026-10-29T11:20:50.469Z]   ✓ Fetched popular_tv: 40 items.
+[2026-10-29T11:20:50.597Z]   ✓ Fetched discover_movies_2026: 40 items.
+[2026-10-29T11:20:50.659Z]   ✓ Fetched discover_movies_2025: 40 items.
+[2026-10-29T11:20:50.875Z]   ✓ Fetched priority_marquee_movies: 18 items.
+[2026-10-29T11:20:50.876Z] Step 2A: Processing Top 10 Today (New Movies)...
+[2026-10-29T11:20:50.880Z] Step 2B: Processing Featured Pool (New Movies) & fetching stylized title logos...
+[2026-10-29T11:20:50.981Z]   Featured #3 "You Can See Everything" (TMDB 1765072) -> logo: /kjRBwERiGZ4u5ytEatuPY4i8MCB.png
+[2026-10-29T11:20:50.994Z]   Featured #2 "Hope" (TMDB 1058424) -> logo: /hJG3cSi9z40smOi4Fac07xIlAqZ.png
+[2026-10-29T11:20:51.007Z]   Featured #1 "Spider-Man: Brand New Day" (TMDB 969681) -> logo: /dGMb0iSnNp7UMAHkKX63Kh6AJvy.png
+[2026-10-29T11:20:51.079Z]   Featured #4 "Wildwood" (TMDB 791523) -> logo: /g9MoyXHtNgaR1UC2MoztL80iZl3.png
+[2026-10-29T11:20:51.096Z]   Featured #5 "The Odyssey" (TMDB 1368337) -> logo: /kX6ZX4GL7km04332caiOVapR2lb.png
+[2026-10-29T11:20:51.194Z]   Featured #8 "Fall 2: Deadpoint" (TMDB 1101412) -> logo: /zh2WOCt6cXbBuSFrmdUT1vvM9K1.png
+[2026-10-29T11:20:51.201Z]   Featured #7 "Project Hail Mary" (TMDB 687163) -> logo: /jvqIELbZctv3Jqtcc7Ic5of8vY7.png
+[2026-10-29T11:20:51.241Z]   Featured #6 "Avatar Aang: The Last Airbender" (TMDB 980431) -> logo: /vVzGZ7ghSF1tkeuJP1bMFd3pMdY.png
+[2026-10-29T11:20:51.242Z] Step 2C: Processing Now Playing...
+[2026-10-29T11:20:51.244Z] Step 2D: Processing Trending TV Shows (Quality Filtered)...
+[2026-10-29T11:20:51.247Z] Step 2E: Processing Upcoming Movies (filtered to next 30 days)...
+[2026-10-29T11:20:51.249Z] Step 2F: Processing Top Rated Movies & Series...
+[2026-10-29T11:20:51.252Z] Step 2G: Processing Trending Movies...
+[2026-10-29T11:20:51.255Z] Step 3: Committing transactional database changes...
+[2026-10-29T11:20:51.275Z] ✓ Transaction committed successfully to database.
+[2026-10-29T11:20:51.277Z] FINISH: Sync finished with status "success" in 2.07s.
+[2026-10-29T11:20:51.278Z] SUMMARY: Added=202, Updated=89, Removed=202
+[2026-10-29T11:20:51.279Z]   - featured: Mode=rebuild, Added=8, Updated=0, Removed=8, Active=8
+[2026-10-29T11:20:51.281Z]   - top10: Mode=rebuild, Added=10, Updated=0, Removed=10, Active=10
+[2026-10-29T11:20:51.283Z]   - now_playing: Mode=rebuild, Added=61, Updated=0, Removed=61, Active=61
+[2026-10-29T11:20:51.284Z]   - trending_tv: Mode=rebuild, Added=65, Updated=0, Removed=65, Active=65
+[2026-10-29T11:20:51.287Z]   - upcoming: Mode=upsert_with_soft_delete, Added=0, Updated=9, Removed=0, Active=9
+[2026-10-29T11:20:51.289Z]   - top_rated: Mode=upsert_with_soft_delete, Added=0, Updated=80, Removed=0, Active=80
+[2026-10-29T11:20:51.290Z]   - trending_movies: Mode=rebuild, Added=58, Updated=0, Removed=58, Active=58
+[2026-10-29T11:20:51.292Z] ===========================================================
+

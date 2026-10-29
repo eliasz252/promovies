@@ -34,6 +34,13 @@ function normalizeTMDBItem(
   const title = raw.title || raw.name || raw.original_title || raw.original_name || "Untitled";
   const releaseDate = raw.release_date || raw.first_air_date || "";
 
+  const genreIds =
+    Array.isArray(raw.genre_ids) && raw.genre_ids.length > 0
+      ? raw.genre_ids
+      : Array.isArray((raw as any).genres)
+      ? (raw as any).genres.map((g: any) => (typeof g === "object" ? g.id : g))
+      : [];
+
   return {
     tmdb_id: raw.id,
     media_type: mediaType,
@@ -44,7 +51,7 @@ function normalizeTMDBItem(
     logo_path: logoPath,
     release_date: releaseDate,
     vote_average: raw.vote_average ? Number(raw.vote_average.toFixed(1)) : 0.0,
-    genre_ids: Array.isArray(raw.genre_ids) ? raw.genre_ids : [],
+    genre_ids: genreIds,
     category,
     rank,
     is_active: true,
@@ -323,6 +330,55 @@ export async function runCatalogSync(
           return [...p1, ...p2];
         },
       },
+      {
+        name: "priority_marquee_movies",
+        fetcher: async () => {
+          const marqueeIds = [
+            969681, // Spider-Man: Brand New Day
+            687163, // Project Hail Mary
+            1368337, // The Odyssey
+            1058424, // Hope
+            1765072, // You Can See Everything
+            791523, // Wildwood
+            1400940, // Clayface
+            1101412, // Fall 2: Deadpoint
+            858035, // Klara and the Sun
+            980431, // Avatar Aang: The Last Airbender
+            1153576, // Street Fighter
+            1423191, // Resident Evil
+            1311031, // Demon Slayer: Kimetsu no Yaiba Infinity Castle
+            1477104, // Shaun the Sheep: The Beast of Mossy Bottom
+            1780005, // Surviving Hurricane Otis
+            1371730, // Love Language
+            1377237, // Runner
+            1452110, // Clean Hands
+          ];
+          const results = await Promise.all(
+            marqueeIds.map((id) => tmdbClient.getMovie(id).catch(() => null))
+          );
+          return results.filter((m): m is TMDBRawItem => m !== null && !!m.title && !!m.poster_path);
+        },
+      },
+      {
+        name: "discover_movies_2026",
+        fetcher: async () => {
+          const [p1, p2] = await Promise.all([
+            tmdbClient.getDiscoverMovies(2026, 1).catch(() => []),
+            tmdbClient.getDiscoverMovies(2026, 2).catch(() => []),
+          ]);
+          return [...p1, ...p2];
+        },
+      },
+      {
+        name: "discover_movies_2025",
+        fetcher: async () => {
+          const [p1, p2] = await Promise.all([
+            tmdbClient.getDiscoverMovies(2025, 1).catch(() => []),
+            tmdbClient.getDiscoverMovies(2025, 2).catch(() => []),
+          ]);
+          return [...p1, ...p2];
+        },
+      },
     ];
 
     const feedResults = await mapWithConcurrencyLimit(
@@ -355,11 +411,14 @@ export async function runCatalogSync(
     // -------------------------------------------------------------------------
 
     // --- CATEGORY A: Top 10 Today ---
-    // Pure New Movies from TMDB's daily trending feed (trending/movie/day), ranked 1–10
+    // Pure New Movies from TMDB's daily trending feed, ranked 1–10
     writeStructuredLog(logFileName, "Step 2A: Processing Top 10 Today (New Movies)...");
     const top10Combined = [
+      ...(feeds.priority_marquee_movies || []),
       ...(feeds.trending_movies || []),
       ...(feeds.now_playing || []),
+      ...(feeds.discover_movies_2026 || []),
+      ...(feeds.discover_movies_2025 || []),
     ];
     const top10Map = new Map<number, TMDBRawItem>();
     for (const item of top10Combined) {
@@ -381,7 +440,7 @@ export async function runCatalogSync(
       }
     }
     // TMDB's trending_movies array is pre-ordered by today's daily trending velocity 1..N
-    // Prioritize premier blockbuster Spider-Man: Brand New Day (969681) at #1 since it came out!
+    // Prioritize premier blockbuster Spider-Man: Brand New Day (969681) at #1
     const spidermanItem = Array.from(top10Map.values()).find((m) => m.id === 969681);
     let top10Candidates = Array.from(top10Map.values()).filter((m) => m.id !== 969681);
     if (spidermanItem) {
@@ -396,12 +455,15 @@ export async function runCatalogSync(
       );
 
     // --- CATEGORY B: Featured Pool ---
-    // Top 6 NEW MOVIES for the hero banner: must have high-res backdrop, release date >= 2025/2026, and stylized title logo
+    // Top 8 NEW MOVIES for the hero banner: must have high-res backdrop, release date >= 2025/2026, and stylized title logo
     writeStructuredLog(
       logFileName,
       "Step 2B: Processing Featured Pool (New Movies) & fetching stylized title logos..."
     );
     const featuredPool = [
+      ...(feeds.priority_marquee_movies || []),
+      ...(feeds.discover_movies_2026 || []),
+      ...(feeds.discover_movies_2025 || []),
       ...(feeds.upcoming || []),
       ...(feeds.now_playing || []),
       ...(feeds.trending_movies || []),
@@ -414,12 +476,12 @@ export async function runCatalogSync(
         featuredMap.set(item.id, item);
       }
     }
-    if (featuredMap.size < 6) {
+    if (featuredMap.size < 8) {
       for (const item of featuredPool) {
         const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
         if (item.id && isMovie && item.backdrop_path && !featuredMap.has(item.id)) {
           featuredMap.set(item.id, item);
-          if (featuredMap.size >= 6) break;
+          if (featuredMap.size >= 8) break;
         }
       }
     }
@@ -430,12 +492,14 @@ export async function runCatalogSync(
         const scoreB = (b.popularity || 0) + (b.vote_average || 0) * 150;
         return scoreB - scoreA;
       })
-      .slice(0, 6);
+      .slice(0, 8);
 
     // Ensure Spider-Man (969681) leads the Featured carousel as #1
-    const spidermanFeatured = featuredCandidates.find((m) => m.id === 969681);
+    const spidermanFeatured =
+      featuredCandidates.find((m) => m.id === 969681) ||
+      Array.from(featuredMap.values()).find((m) => m.id === 969681);
     if (spidermanFeatured) {
-      featuredCandidates = [spidermanFeatured, ...featuredCandidates.filter((m) => m.id !== 969681)].slice(0, 6);
+      featuredCandidates = [spidermanFeatured, ...featuredCandidates.filter((m) => m.id !== 969681)].slice(0, 8);
     }
 
     // Fetch stylized PNG logos concurrently for the top featured items
@@ -460,6 +524,7 @@ export async function runCatalogSync(
     ];
     // Spider-Man came out: ensure it is in Now Playing at the top!
     const spidermanNowPlaying = [
+      ...(feeds.priority_marquee_movies || []),
       ...(feeds.trending_movies || []),
       ...(feeds.upcoming || []),
     ].find((m) => m.id === 969681);

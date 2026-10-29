@@ -234,8 +234,9 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       858035, // Klara and the Sun
       1765072, // You Can See Everything
       791523, // Wildwood
-      1014590, // Avatar Aang: The Last Airbender
+      980431, // Avatar Aang: The Last Airbender
       1153576, // Street Fighter
+      1311031, // Demon Slayer: Kimetsu no Yaiba Infinity Castle
       1400940, // Clayface
       1433583, // The Weight
       1198654, // Bad Apples
@@ -244,6 +245,17 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       1058424, // Hope
       1561726, // Masterplan
       1423191, // Resident Evil
+      1101412, // Fall 2: Deadpoint
+      1477104, // Shaun the Sheep: The Beast of Mossy Bottom
+      1780005, // Surviving Hurricane Otis
+      1371730, // Love Language
+      1377237, // Runner
+      1452110, // Clean Hands
+      1422041, // La bola negra
+      1290418, // The Cycle
+      1453407, // Gajab Raat
+      1567937, // V
+      1148365, // Matchbox the Movie
     ];
     for (const pid of PRIORITY_2026_IDS) {
       if (!movieMap.has(pid)) {

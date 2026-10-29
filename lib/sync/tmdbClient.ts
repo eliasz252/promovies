@@ -285,6 +285,39 @@ export const tmdbClient = {
   },
 
   /**
+   * 11. /movie/{id}
+   */
+  async getMovie(id: number): Promise<TMDBRawItem | null> {
+    try {
+      const data = await tmdbFetchWithRetry<TMDBRawItem>(`/movie/${id}`);
+      return { ...data, media_type: "movie" };
+    } catch (err: any) {
+      console.warn(`[TMDB Movie] Failed to fetch movie ${id}: ${err.message}`);
+      return null;
+    }
+  },
+
+  /**
+   * 12. /discover/movie
+   */
+  async getDiscoverMovies(year: number, page = 1): Promise<TMDBRawItem[]> {
+    try {
+      const data = await tmdbFetchWithRetry<{ results: TMDBRawItem[] }>(
+        "/discover/movie",
+        {
+          page,
+          sort_by: "popularity.desc",
+          primary_release_year: year,
+        }
+      );
+      return (data.results || []).map((m) => ({ ...m, media_type: "movie" }));
+    } catch (err: any) {
+      console.warn(`[TMDB Discover] Failed to discover movies for ${year} page ${page}: ${err.message}`);
+      return [];
+    }
+  },
+
+  /**
    * 8. /movie/{id}/images or /tv/{id}/images
    * Fetches high-resolution stylized PNG logos for Featured items
    */
