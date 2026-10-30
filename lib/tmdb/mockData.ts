@@ -201,6 +201,588 @@ const RAW_MOCK_MEDIA_ITEMS: MediaItem[] = [
     quality_badge: "4K UHD",
     age_rating: "TV-MA",
   },
+  // --- 2026 UPCOMING HIT HEADLINERS (PREMIERING LATE 2026) ---
+  {
+    id: 1003596,
+    title: "Avengers: Doomsday",
+    overview: "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+    poster_path: "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
+    backdrop_path: "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [878,28,12],
+    genres: [{"id":878,"name":"Science Fiction"},{"id":28,"name":"Action"},{"id":12,"name":"Adventure"}],
+    release_date: "2026-12-16",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8971,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1003596",
+          "key": "X1aFkAkFASk",
+          "name": "Special Look",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1170608,
+    title: "Dune: Part Three",
+    overview: "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+    poster_path: "/glt0v4I89rMWstDNCaFXc5SNyO1.jpg",
+    backdrop_path: "/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [878,12],
+    genres: [{"id":878,"name":"Science Fiction"},{"id":12,"name":"Adventure"}],
+    release_date: "2026-12-15",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8546,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1170608",
+          "key": "uJqaGLmZpGo",
+          "name": "Final Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1260649,
+    title: "Jumanji: Open World",
+    overview: "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time the game comes to us - as Jumanji breaks free of its console, unleashing its chaos into our world.",
+    poster_path: "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+    backdrop_path: "/vaYfhMuwFwsMqyMnu9amtS9hUHE.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [12,35,14],
+    genres: [{"id":12,"name":"Adventure"},{"id":35,"name":"Comedy"},{"id":14,"name":"Fantasy"}],
+    release_date: "2026-12-23",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8145,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1260649",
+          "key": "nIw1O3zvOfE",
+          "name": "New Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1300968,
+    title: "The Hunger Games: Sunrise on the Reaping",
+    overview: "Return to the world of Panem 24 years before the events of The Hunger Games, starting on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+    poster_path: "/jNcZH8yplxttRlf0wwqfGGMKHxX.jpg",
+    backdrop_path: "/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [878,28,12],
+    genres: [{"id":878,"name":"Science Fiction"},{"id":28,"name":"Action"},{"id":12,"name":"Adventure"}],
+    release_date: "2026-11-18",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8279,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1300968",
+          "key": "Dr060OLTodE",
+          "name": "Official Fan Edit Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1538497,
+    title: "Hexed",
+    overview: "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+    poster_path: "/3zxrelHqoPJwOP4oj4Wq1cNOUdG.jpg",
+    backdrop_path: "/wZ9Me7OndzgBOEAa8nSBNPu3Sl4.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [12,16,10751,14,35],
+    genres: [{"id":12,"name":"Adventure"},{"id":16,"name":"Animation"},{"id":10751,"name":"Family"},{"id":14,"name":"Fantasy"},{"id":35,"name":"Comedy"}],
+    release_date: "2026-11-25",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8220,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1538497",
+          "key": "IuosV-TRxDU",
+          "name": "Tickets On Sale",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1562642,
+    title: "Ghost Soldier",
+    overview: "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+    poster_path: "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+    backdrop_path: "/ggqvhSdAASrseKuMlzk51sbvbE8.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [28,53],
+    genres: [{"id":28,"name":"Action"},{"id":53,"name":"Thriller"}],
+    release_date: "2026-11-04",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8270,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1562642",
+          "key": "UKaWzMf9Ybc",
+          "name": "New Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1381071,
+    title: "Godzilla Minus Zero",
+    overview: "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+    poster_path: "/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+    backdrop_path: "/oqrYIDH4tvfEzPe1yqT4jzmAWHQ.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [878,27,28],
+    genres: [{"id":878,"name":"Science Fiction"},{"id":27,"name":"Horror"},{"id":28,"name":"Action"}],
+    release_date: "2026-11-03",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8207,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1381071",
+          "key": "pWJjYoqVSjQ",
+          "name": "Official Trailer 2 [Subtitled]",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 656908,
+    title: "Ramayana: Rise of a Legend",
+    overview: "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+    poster_path: "/hz2Hv8tPToHvQ7HaxzqeLvahmcJ.jpg",
+    backdrop_path: "/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [14,28,12],
+    genres: [{"id":14,"name":"Fantasy"},{"id":28,"name":"Action"},{"id":12,"name":"Adventure"}],
+    release_date: "2026-11-04",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8217,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_656908",
+          "key": "AYkPRN874m8",
+          "name": "New Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1117898,
+    title: "The Cat in the Hat",
+    overview: "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+    poster_path: "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+    backdrop_path: "/9y9o686DsQg0KzPtERzcW7Cf8IE.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [16,35,12,14,10751],
+    genres: [{"id":16,"name":"Animation"},{"id":35,"name":"Comedy"},{"id":12,"name":"Adventure"},{"id":14,"name":"Fantasy"},{"id":10751,"name":"Family"}],
+    release_date: "2026-11-04",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8184,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1117898",
+          "key": "tkZpcypT8Z4",
+          "name": "The Cat In The Hat x Hilary Duff “CATastrophe”",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1567605,
+    title: "Ebenezer",
+    overview: "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
+    poster_path: "/6H2N59jJW1hZEzn2ZdrMvJw5vNI.jpg",
+    backdrop_path: "/6VlTpWnm6DjNlK1NKFv1o4eMU33.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [14,35],
+    genres: [{"id":14,"name":"Fantasy"},{"id":35,"name":"Comedy"}],
+    release_date: "2026-11-11",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8179,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1567605",
+          "key": "l_Ozo1xUgbU",
+          "name": "Official Trailer 2",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 891621,
+    title: "Wild Horse Nine",
+    overview: "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ. Amongst the Island's iconic statues, and as the longtime partners wrestle with their dark pasts and present conspiracies, Chris's newfound bond with a pair of rebellious students threatens to send everyone’s trip to this remote paradise sideways.",
+    poster_path: "/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+    backdrop_path: "/b17UWf3LqHgKolQkXckne32qv0.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [35,80,53],
+    genres: [{"id":35,"name":"Comedy"},{"id":80,"name":"Crime"},{"id":53,"name":"Thriller"}],
+    release_date: "2026-10-30",
+    vote_average: 8.9,
+    vote_count: 7,
+    popularity: 8198,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_891621",
+          "key": "kqxuamKxRTo",
+          "name": "Official Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1294189,
+    title: "The Mongoose",
+    overview: "A falsely accused war hero with nothing to lose leads police on an epic televised cross-country car chase, helped by members of his former Special Forces Army battalion and closely monitored by a fascinated public rooting for his safe getaway.",
+    poster_path: "/eSS5mvSG84UUuvtbHel5Yu3Wik4.jpg",
+    backdrop_path: "/iRIhPqqoUHiFBxn8oYf3gCQnaKk.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [28,53],
+    genres: [{"id":28,"name":"Action"},{"id":53,"name":"Thriller"}],
+    release_date: "2026-10-29",
+    vote_average: 7,
+    vote_count: 6,
+    popularity: 9394,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1294189",
+          "key": "aHrMFtt40_Q",
+          "name": "Official Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1657630,
+    title: "The Awakening",
+    overview: "An elite military unit on a mission in the South American jungle encounters a deadly supernatural force revealing an ancient presence that continues to claim anyone who dares enter its domain.",
+    poster_path: "/vNvHT0v9xt7dDTqYue2fWXePKi7.jpg",
+    backdrop_path: "/4pYKqctQvvdyhuGjiK4szH9jEv9.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [27,28,10752,14,53],
+    genres: [{"id":27,"name":"Horror"},{"id":28,"name":"Action"},{"id":10752,"name":"War"},{"id":14,"name":"Fantasy"},{"id":53,"name":"Thriller"}],
+    release_date: "2026-10-29",
+    vote_average: 7,
+    vote_count: 37,
+    popularity: 9722,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1657630",
+          "key": "hj6Cer6bJUI",
+          "name": "Official Trailer [Subtitled]",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1596275,
+    title: "Drive - The Pretenders",
+    overview: "A young race car mechanic fakes an engagement with racing's most scandalous star - officially for his reputation, secretly for her own shot behind the wheel. But soon the lie threatens to destroy everything - including what's already become so much more than just a deal.",
+    poster_path: "/s9syckECnUYhKePQ1A0DC0mFVZ9.jpg",
+    backdrop_path: "/hbz4aeVsjnKb2HRoFbbr46Egh8y.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [10749,53],
+    genres: [{"id":10749,"name":"Romance"},{"id":53,"name":"Thriller"}],
+    release_date: "2026-10-27",
+    vote_average: 7.4,
+    vote_count: 17,
+    popularity: 10040,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1596275",
+          "key": "-sV69CJwUwU",
+          "name": "Official Trailer [Subtitled]",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1300926,
+    title: "The Angry Birds Movie 3",
+    overview: "Red faces his greatest challenge yet - surviving fatherhood - while saving the world.",
+    poster_path: "/oxaW6X3xohnzdFSBKCrCjRDckMe.jpg",
+    backdrop_path: "/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [16,35,10751],
+    genres: [{"id":16,"name":"Animation"},{"id":35,"name":"Comedy"},{"id":10751,"name":"Family"}],
+    release_date: "2026-12-23",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8114,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1300926",
+          "key": "a9DB_aUMzME",
+          "name": "Official Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1391239,
+    title: "The Debut",
+    overview: "When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.",
+    poster_path: "/5CZdxLiBpYMBXwo0rur6YzZTVP4.jpg",
+    backdrop_path: "/nR3HoUX6zvO6PigYAFOBWjQoYUD.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [10402,35,18],
+    genres: [{"id":10402,"name":"Music"},{"id":35,"name":"Comedy"},{"id":18,"name":"Drama"}],
+    release_date: "2026-12-10",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8116,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1391239",
+          "key": "QZFOUWJULvU",
+          "name": "Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1286656,
+    title: "I Play Rocky",
+    overview: "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+    poster_path: "/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+    backdrop_path: "/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [18,36],
+    genres: [{"id":18,"name":"Drama"},{"id":36,"name":"History"}],
+    release_date: "2026-11-06",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8111,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1286656",
+          "key": "jq5oCjhQtIc",
+          "name": "Official Trailer 2",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1400336,
+    title: "Focker-in-Law",
+    overview: "Henry, son of Greg and Pam Focker, faces family chaos when he decides to marry a strong-willed woman who appears to be his complete mismatch.",
+    poster_path: "/gPdzdeehaoaYqxH2rA6yayEDSsS.jpg",
+    backdrop_path: "/nubnNXuMArUhiDW1nUevGsG65x9.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [35,10749],
+    genres: [{"id":35,"name":"Comedy"},{"id":10749,"name":"Romance"}],
+    release_date: "2026-11-25",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8098,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1400336",
+          "key": "9CKu3WoMYCg",
+          "name": "Official International Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 1131943,
+    title: "Madden",
+    overview: "Chronicles John Madden's incredible journey alongside best friend and true original Al Davis—from a Super Bowl-winning partnership with the Raiders, to becoming football’s most recognizable voice, to building the worldwide Madden NFL video game.",
+    poster_path: "/bRa83oPFFPqaAF3wrpVWPqqfFel.jpg",
+    backdrop_path: "/iNKyRudHcd2oXV5eaWE0LbixkX3.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [18,36],
+    genres: [{"id":18,"name":"Drama"},{"id":36,"name":"History"}],
+    release_date: "2026-11-11",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8079,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_1131943",
+          "key": "xzh7HzLXXpk",
+          "name": "Official Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+  {
+    id: 940009,
+    title: "Ray Gunn",
+    overview: "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+    poster_path: "/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+    backdrop_path: "/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
+    logo_path: null,
+    media_type: "movie",
+    genre_ids: [16,878,80,9648],
+    genres: [{"id":16,"name":"Animation"},{"id":878,"name":"Science Fiction"},{"id":80,"name":"Crime"},{"id":9648,"name":"Mystery"}],
+    release_date: "2026-12-02",
+    vote_average: 8,
+    vote_count: 350,
+    popularity: 8062,
+    quality_badge: "4K UHD",
+    age_rating: "PG-13",
+    videos: {
+      "results": [
+        {
+          "id": "v_940009",
+          "key": "VL-xjzQFWsY",
+          "name": "Official Trailer",
+          "site": "YouTube",
+          "type": "Trailer",
+          "official": true
+        }
+      ]
+    },
+  },
+
   // --- 2026 LATEST HIT HEADLINERS (TRENDING WORLDWIDE) ---
   {
     id: 1780005,

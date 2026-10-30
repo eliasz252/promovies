@@ -44,6 +44,22 @@ function parseCatalogItem(item: any): MediaItem {
 
 function parseSyncedMovie(m: any): MediaItem {
   const id = Number(m.tmdb_id || m.id);
+  const videos =
+    m.videos ||
+    (m.trailer_key
+      ? {
+          results: [
+            {
+              id: `v_${id}`,
+              key: m.trailer_key,
+              name: "Official Trailer",
+              site: "YouTube",
+              type: "Trailer",
+              official: true,
+            },
+          ],
+        }
+      : undefined);
   return {
     id,
     title: m.title || "Untitled",
@@ -60,6 +76,7 @@ function parseSyncedMovie(m: any): MediaItem {
     genres: Array.isArray(m.genres)
       ? m.genres.map((g: any) => (typeof g === "string" ? { id: 0, name: g } : g))
       : [],
+    videos,
     quality_badge: "4K UHD",
     age_rating: "PG-13",
   };

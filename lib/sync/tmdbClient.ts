@@ -318,6 +318,27 @@ export const tmdbClient = {
   },
 
   /**
+   * 13. /discover/movie for upcoming date range
+   */
+  async getDiscoverUpcomingMovies(fromDate: string, toDate: string, page = 1): Promise<TMDBRawItem[]> {
+    try {
+      const data = await tmdbFetchWithRetry<{ results: TMDBRawItem[] }>(
+        "/discover/movie",
+        {
+          page,
+          sort_by: "popularity.desc",
+          "primary_release_date.gte": fromDate,
+          "primary_release_date.lte": toDate,
+        }
+      );
+      return (data.results || []).map((m) => ({ ...m, media_type: "movie" }));
+    } catch (err: any) {
+      console.warn(`[TMDB Discover Upcoming] Failed to fetch upcoming ${fromDate} - ${toDate} page ${page}: ${err.message}`);
+      return [];
+    }
+  },
+
+  /**
    * 8. /movie/{id}/images or /tv/{id}/images
    * Fetches high-resolution stylized PNG logos for Featured items
    */

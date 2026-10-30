@@ -204,6 +204,9 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       `${TMDB_BASE_URL}/trending/movie/week?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=1`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=3`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2025&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
@@ -256,6 +259,26 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       1453407, // Gajab Raat
       1567937, // V
       1148365, // Matchbox the Movie
+      1003596, // Avengers: Doomsday
+      1170608, // Dune: Part Three
+      1300968, // The Hunger Games: Sunrise on the Reaping
+      1381071, // Godzilla Minus Zero
+      1562642, // Ghost Soldier
+      1538497, // Hexed
+      656908, // Ramayana: Rise of a Legend
+      1117898, // The Cat in the Hat
+      1567605, // Ebenezer
+      891621, // Wild Horse Nine
+      1294189, // The Mongoose
+      1657630, // The Awakening
+      1596275, // Drive - The Pretenders
+      1260649, // Jumanji: Open World
+      1391239, // The Debut
+      1300926, // The Angry Birds Movie 3
+      1286656, // I Play Rocky
+      1400336, // Focker-in-Law
+      1131943, // Madden
+      940009, // Ray Gunn
     ];
     for (const pid of PRIORITY_2026_IDS) {
       if (!movieMap.has(pid)) {

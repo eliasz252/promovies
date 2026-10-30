@@ -352,6 +352,26 @@ export async function runCatalogSync(
             1371730, // Love Language
             1377237, // Runner
             1452110, // Clean Hands
+            1003596, // Avengers: Doomsday
+            1170608, // Dune: Part Three
+            1300968, // The Hunger Games: Sunrise on the Reaping
+            1381071, // Godzilla Minus Zero
+            1562642, // Ghost Soldier
+            1538497, // Hexed
+            656908, // Ramayana: Rise of a Legend
+            1117898, // The Cat in the Hat
+            1567605, // Ebenezer
+            891621, // Wild Horse Nine
+            1294189, // The Mongoose
+            1657630, // The Awakening
+            1596275, // Drive - The Pretenders
+            1260649, // Jumanji: Open World
+            1391239, // The Debut
+            1300926, // The Angry Birds Movie 3
+            1286656, // I Play Rocky
+            1400336, // Focker-in-Law
+            1131943, // Madden
+            940009, // Ray Gunn
           ];
           const results = await Promise.all(
             marqueeIds.map((id) => tmdbClient.getMovie(id).catch(() => null))
@@ -377,6 +397,18 @@ export async function runCatalogSync(
             tmdbClient.getDiscoverMovies(2025, 2).catch(() => []),
           ]);
           return [...p1, ...p2];
+        },
+      },
+      {
+        name: "discover_upcoming_2026",
+        fetcher: async () => {
+          const today = new Date().toISOString().split("T")[0];
+          const [p1, p2, p3] = await Promise.all([
+            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 1).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 2).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 3).catch(() => []),
+          ]);
+          return [...p1, ...p2, ...p3];
         },
       },
     ];
@@ -569,15 +601,75 @@ export async function runCatalogSync(
       (raw, idx) => normalizeTMDBItem(raw, "trending_tv", idx + 1)
     );
 
-    // --- CATEGORY E: Upcoming ---
-    // From /movie/upcoming, releases within next 30 days only
+    // --- CATEGORY E: Upcoming (2025 - 2026) ---
+    // Curated high-anticipation upcoming movies through end of 2026
     writeStructuredLog(
       logFileName,
-      "Step 2E: Processing Upcoming Movies (filtered to next 30 days)..."
+      "Step 2E: Processing Upcoming Movies (2025 - 2026)..."
     );
-    const upcomingFiltered = filterNext30Days(feeds.upcoming || []);
+    const todayStr = new Date().toISOString().split("T")[0];
+    const upcomingPool = [
+      ...(feeds.discover_upcoming_2026 || []),
+      ...(feeds.priority_marquee_movies || []),
+      ...(feeds.upcoming || []),
+    ];
+    const upcomingMap = new Map<number, TMDBRawItem>();
+    for (const item of upcomingPool) {
+      const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
+      const d = item.release_date || item.first_air_date || "";
+      if (item.id && isMovie && item.poster_path && d >= todayStr && d <= "2026-12-31" && !upcomingMap.has(item.id)) {
+        upcomingMap.set(item.id, item);
+      }
+    }
+    // If fewer than 20 found, allow future items from upcoming feed
+    if (upcomingMap.size < 20) {
+      for (const item of feeds.upcoming || []) {
+        const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
+        const d = item.release_date || item.first_air_date || "";
+        if (item.id && isMovie && item.poster_path && d >= todayStr && !upcomingMap.has(item.id)) {
+          upcomingMap.set(item.id, item);
+        }
+      }
+    }
+    const MARQUEE_PRIORITY: number[] = [
+      1003596, // Avengers: Doomsday
+      1170608, // Dune: Part Three
+      1300968, // The Hunger Games: Sunrise on the Reaping
+      1381071, // Godzilla Minus Zero
+      1260649, // Jumanji: Open World
+      1117898, // The Cat in the Hat
+      1538497, // Hexed
+      1562642, // Ghost Soldier
+      656908,  // Ramayana: Rise of a Legend
+      1300926, // The Angry Birds Movie 3
+      1567605, // Ebenezer
+      1286656, // I Play Rocky
+      940009,  // Ray Gunn
+      1391239, // The Debut
+      1400336, // Focker-in-Law
+      1131943, // Madden
+      891621,  // Wild Horse Nine
+      1294189, // The Mongoose
+      1657630, // The Awakening
+      1596275, // Drive - The Pretenders
+    ];
+    const marqueePriorityMap = new Map<number, number>(
+      MARQUEE_PRIORITY.map((id, index) => [id, MARQUEE_PRIORITY.length - index])
+    );
+
+    const upcomingSorted = Array.from(upcomingMap.values()).sort((a, b) => {
+      const priorityA = marqueePriorityMap.get(a.id) || 0;
+      const priorityB = marqueePriorityMap.get(b.id) || 0;
+      if (priorityA !== priorityB) return priorityB - priorityA;
+      const scoreA = (a.popularity || 0) + (a.vote_average || 0) * 100;
+      const scoreB = (b.popularity || 0) + (b.vote_average || 0) * 100;
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      const dateA = a.release_date || "";
+      const dateB = b.release_date || "";
+      return dateB.localeCompare(dateA);
+    });
     const upcomingItems: Omit<CatalogItem, "created_at" | "updated_at">[] =
-      upcomingFiltered.map((raw) => normalizeTMDBItem(raw, "upcoming"));
+      upcomingSorted.map((raw, idx) => normalizeTMDBItem(raw, "upcoming", idx + 1));
 
     // --- CATEGORY F: Top Rated ---
     // From /movie/top_rated and /tv/top_rated combined

@@ -96,17 +96,52 @@ export default function HomePage() {
     const seen = new Set<number>();
     const list: MediaItem[] = [];
     for (const m of candidates) {
+      const relDate = m.release_date || "";
       if (
         (m.media_type === "movie" || !m.name) &&
         m.poster_path &&
-        (m.release_date || "") >= "2025-01-01" &&
+        relDate >= "2025-01-01" &&
+        relDate <= "2026-12-31" &&
         !seen.has(m.id)
       ) {
         seen.add(m.id);
         list.push(m);
       }
     }
+    const MARQUEE_ORDER: number[] = [
+      1003596, // Avengers: Doomsday
+      1170608, // Dune: Part Three
+      1300968, // The Hunger Games: Sunrise on the Reaping
+      1381071, // Godzilla Minus Zero
+      1260649, // Jumanji: Open World
+      1117898, // The Cat in the Hat
+      1538497, // Hexed
+      1562642, // Ghost Soldier
+      656908,  // Ramayana: Rise of a Legend
+      1300926, // The Angry Birds Movie 3
+      1567605, // Ebenezer
+      1286656, // I Play Rocky
+      940009,  // Ray Gunn
+      1391239, // The Debut
+      1400336, // Focker-in-Law
+      1131943, // Madden
+      891621,  // Wild Horse Nine
+      1294189, // The Mongoose
+      1657630, // The Awakening
+      1596275, // Drive - The Pretenders
+      969681,  // Spider-Man: Brand New Day
+      1780005, // Surviving Hurricane Otis
+      1371730, // Love Language
+      1400940, // Clayface
+      1561726, // Masterplan
+    ];
+    const marqueeOrderMap = new Map<number, number>(
+      MARQUEE_ORDER.map((id, index) => [id, MARQUEE_ORDER.length - index])
+    );
     list.sort((a, b) => {
+      const pA = marqueeOrderMap.get(a.id) || 0;
+      const pB = marqueeOrderMap.get(b.id) || 0;
+      if (pA !== pB) return pB - pA;
       const dateA = a.release_date || "";
       const dateB = b.release_date || "";
       if (dateB !== dateA) return dateB.localeCompare(dateA);
