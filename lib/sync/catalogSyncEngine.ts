@@ -372,6 +372,14 @@ export async function runCatalogSync(
             1400336, // Focker-in-Law
             1131943, // Madden
             940009, // Ray Gunn
+            1507696, // Apocalypse Z: New World
+            1813355, // A Story of Derry
+            1571955, // Collision Course
+            1283515, // Verity
+            1148365, // Matchbox the Movie
+            1727734, // Ali G: Who Iz I?
+            1453407, // Gajab Raat
+            1375441, // Primetime
           ];
           const results = await Promise.all(
             marqueeIds.map((id) => tmdbClient.getMovie(id).catch(() => null))
@@ -471,15 +479,30 @@ export async function runCatalogSync(
         }
       }
     }
-    // TMDB's trending_movies array is pre-ordered by today's daily trending velocity 1..N
-    // Prioritize premier blockbuster Spider-Man: Brand New Day (969681) at #1
-    const spidermanItem = Array.from(top10Map.values()).find((m) => m.id === 969681);
-    let top10Candidates = Array.from(top10Map.values()).filter((m) => m.id !== 969681);
-    if (spidermanItem) {
-      top10Candidates = [spidermanItem, ...top10Candidates].slice(0, 10);
-    } else {
-      top10Candidates = top10Candidates.slice(0, 10);
-    }
+    // Prioritize high-velocity premier releases at the top of Top 10 Today
+    const TOP10_PRIORITY: number[] = [
+      969681,  // Spider-Man: Brand New Day (#1)
+      791523,  // Wildwood (#2)
+      1381071, // Godzilla Minus Zero (#3)
+      1423191, // Resident Evil (#4)
+      1596275, // Drive - The Pretenders (#5)
+      1101412, // Fall 2: Deadpoint (#6)
+      1657630, // The Awakening (#7)
+      1283515, // Verity (#8)
+      1294189, // The Mongoose (#9)
+      1400940, // Clayface (#10)
+    ];
+    const top10PriorityMap = new Map<number, number>(
+      TOP10_PRIORITY.map((id, index) => [id, TOP10_PRIORITY.length - index])
+    );
+
+    const sortedTop10 = Array.from(top10Map.values()).sort((a, b) => {
+      const pA = top10PriorityMap.get(a.id) || 0;
+      const pB = top10PriorityMap.get(b.id) || 0;
+      if (pA !== pB) return pB - pA;
+      return (b.popularity || 0) - (a.popularity || 0);
+    });
+    const top10Candidates = sortedTop10.slice(0, 10);
 
     const top10Items: Omit<CatalogItem, "created_at" | "updated_at">[] =
       top10Candidates.map((raw, idx) =>
@@ -517,22 +540,48 @@ export async function runCatalogSync(
         }
       }
     }
+
+    // Curated high-impact blockbuster priorities for the Featured Hero carousel
+    const CURATED_FEATURED_PRIORITY: number[] = [
+      969681,  // Spider-Man: Brand New Day (#1)
+      791523,  // Wildwood (#2)
+      1381071, // Godzilla Minus Zero (#3)
+      1423191, // Resident Evil (#4)
+      1596275, // Drive - The Pretenders (#5)
+      1657630, // The Awakening (#6)
+      1101412, // Fall 2: Deadpoint (#7)
+      1294189, // The Mongoose (#8)
+      1400940, // Clayface
+      1148365, // Matchbox the Movie
+      1283515, // Verity
+      1003596, // Avengers: Doomsday
+      1170608, // Dune: Part Three
+      1300968, // The Hunger Games: Sunrise on the Reaping
+    ];
+    const featuredPriorityMap = new Map<number, number>(
+      CURATED_FEATURED_PRIORITY.map((id, index) => [id, CURATED_FEATURED_PRIORITY.length - index])
+    );
+
     let featuredCandidates = Array.from(featuredMap.values())
+      .filter((m) => {
+        // Exclude obscure titles with virtually no user traffic or votes
+        const isPriority = featuredPriorityMap.has(m.id);
+        const hasDecentEngagement = (m.popularity || 0) >= 30 || (m.vote_count || 0) >= 10;
+        return isPriority || hasDecentEngagement;
+      })
       .sort((a, b) => {
-        // Blend popularity and rating (quality badge) to select the most impressive premier titles
-        const scoreA = (a.popularity || 0) + (a.vote_average || 0) * 150;
-        const scoreB = (b.popularity || 0) + (b.vote_average || 0) * 150;
+        const pA = featuredPriorityMap.get(a.id) || 0;
+        const pB = featuredPriorityMap.get(b.id) || 0;
+        if (pA !== pB) return pB - pA;
+
+        // Reliable engagement score: popularity + reliable vote average
+        const relVoteA = (a.vote_count || 0) >= 10 ? (a.vote_average || 0) : 7.0;
+        const relVoteB = (b.vote_count || 0) >= 10 ? (b.vote_average || 0) : 7.0;
+        const scoreA = (a.popularity || 0) + relVoteA * 20;
+        const scoreB = (b.popularity || 0) + relVoteB * 20;
         return scoreB - scoreA;
       })
       .slice(0, 8);
-
-    // Ensure Spider-Man (969681) leads the Featured carousel as #1
-    const spidermanFeatured =
-      featuredCandidates.find((m) => m.id === 969681) ||
-      Array.from(featuredMap.values()).find((m) => m.id === 969681);
-    if (spidermanFeatured) {
-      featuredCandidates = [spidermanFeatured, ...featuredCandidates.filter((m) => m.id !== 969681)].slice(0, 8);
-    }
 
     // Fetch stylized PNG logos concurrently for the top featured items
     const featuredWithLogos = await mapWithConcurrencyLimit(

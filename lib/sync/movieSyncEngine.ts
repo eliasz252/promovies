@@ -204,9 +204,10 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       `${TMDB_BASE_URL}/trending/movie/week?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=1`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=1`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-10-29&primary_release_date.lte=2026-12-31&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=3`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2025&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
@@ -279,6 +280,18 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       1400336, // Focker-in-Law
       1131943, // Madden
       940009, // Ray Gunn
+      1507696, // Apocalypse Z: New World
+      1813355, // A Story of Derry
+      1571955, // Collision Course
+      1283515, // Verity
+      1375441, // Primetime
+      1376400, // Crawlers
+      1514026, // Buddy
+      1232569, // Pinocchio: Unstrung
+      1257147, // My Best Friend
+      1244523, // Beware Boiúna
+      1727734, // Ali G: Who Iz I?
+      1400837, // Other Mommy
     ];
     for (const pid of PRIORITY_2026_IDS) {
       if (!movieMap.has(pid)) {

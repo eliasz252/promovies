@@ -109,10 +109,23 @@ export default function HomePage() {
       }
     }
     const MARQUEE_ORDER: number[] = [
+      969681,  // Spider-Man: Brand New Day
+      791523,  // Wildwood
+      1381071, // Godzilla Minus Zero
+      1423191, // Resident Evil
+      1596275, // Drive - The Pretenders
+      1101412, // Fall 2: Deadpoint
+      1657630, // The Awakening
+      1294189, // The Mongoose
+      1400940, // Clayface
+      1283515, // Verity
+      1148365, // Matchbox the Movie
+      1507696, // Apocalypse Z: New World
+      1813355, // A Story of Derry
+      1571955, // Collision Course
       1003596, // Avengers: Doomsday
       1170608, // Dune: Part Three
       1300968, // The Hunger Games: Sunrise on the Reaping
-      1381071, // Godzilla Minus Zero
       1260649, // Jumanji: Open World
       1117898, // The Cat in the Hat
       1538497, // Hexed
@@ -126,13 +139,8 @@ export default function HomePage() {
       1400336, // Focker-in-Law
       1131943, // Madden
       891621,  // Wild Horse Nine
-      1294189, // The Mongoose
-      1657630, // The Awakening
-      1596275, // Drive - The Pretenders
-      969681,  // Spider-Man: Brand New Day
       1780005, // Surviving Hurricane Otis
       1371730, // Love Language
-      1400940, // Clayface
       1561726, // Masterplan
     ];
     const marqueeOrderMap = new Map<number, number>(
@@ -279,9 +287,8 @@ export default function HomePage() {
   return (
     <>
       <div
-        className={`flex flex-col gap-10 pb-24 overflow-hidden bg-[#0b0b0f] ${
-          isModalOpen ? "pointer-events-none select-none" : ""
-        }`}
+        className={`flex flex-col gap-10 pb-24 overflow-hidden bg-[#0b0b0f] ${isModalOpen ? "pointer-events-none select-none" : ""
+          }`}
         aria-hidden={isModalOpen}
       >
         {/* Cinematic Hero Experience */}
