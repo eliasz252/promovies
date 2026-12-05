@@ -85,7 +85,7 @@ export default function HomePage() {
     return activeProfile.isKids ? getKidsContent(top10) : top10;
   }, [catalogData, items, activeProfile.isKids]);
 
-  // New & Upcoming Movies (2025 - 2026): all new 2025/2026 releases from upcoming, nowPlaying, syncedMovies
+  // New & Upcoming Movies (2025 - 2027): all new 2025-2027 releases from upcoming, nowPlaying, syncedMovies
   const newMovies = useMemo(() => {
     const candidates = [
       ...(catalogData?.upcoming || []),
@@ -101,7 +101,7 @@ export default function HomePage() {
         (m.media_type === "movie" || !m.name) &&
         m.poster_path &&
         relDate >= "2025-01-01" &&
-        relDate <= "2026-12-31" &&
+        relDate <= "2027-12-31" &&
         !seen.has(m.id)
       ) {
         seen.add(m.id);
@@ -109,6 +109,36 @@ export default function HomePage() {
       }
     }
     const MARQUEE_ORDER: number[] = [
+      1300968, // The Hunger Games: Sunrise on the Reaping
+      1137888, // The Man with the Bag
+      1078446, // Violent Night 2
+      1379537, // The Gallerist
+      1538497, // Hexed
+      1280115, // Way of the Warrior Kid
+      1595124, // Steps
+      1480665, // The Hunchback, Soul of Paris
+      1588626, // In a Holidaze
+      1551025, // Guarding Stars
+      1400336, // Focker In-Law
+      1457866, // THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH
+      1452168, // Behemoth!
+      1519780, // Diary of a Wimpy Kid Christmas: The Getaway
+      1003596, // Avengers: Doomsday
+      1170608, // Dune: Part Three
+      1260649, // Jumanji: Open World
+      1300926, // The Angry Birds Movie 3
+      1421903, // Werwulf
+      1584720, // Recep Ivedik 8: On Tab
+      1492198, // Artificial
+      1417668, // Star Wars: Starfighter
+      911916,  // Spider-Man: Beyond the Spider-Verse
+      1401586, // Sonic the Hedgehog 4
+      1384758, // Ice Age: Boiling Point
+      1440769, // The Beekeeper 2
+      421892,  // Shrek 5
+      1288438, // Godzilla x Kong: Supernova
+      1177369, // The Legend of Zelda
+      953295,  // Voltron
       969681,  // Spider-Man: Brand New Day
       791523,  // Wildwood
       1381071, // Godzilla Minus Zero
@@ -118,30 +148,15 @@ export default function HomePage() {
       1657630, // The Awakening
       1294189, // The Mongoose
       1400940, // Clayface
-      1283515, // Verity
-      1148365, // Matchbox the Movie
-      1507696, // Apocalypse Z: New World
-      1813355, // A Story of Derry
-      1571955, // Collision Course
-      1003596, // Avengers: Doomsday
-      1170608, // Dune: Part Three
-      1300968, // The Hunger Games: Sunrise on the Reaping
-      1260649, // Jumanji: Open World
-      1117898, // The Cat in the Hat
-      1538497, // Hexed
+      1255833, // Whalefall
       1562642, // Ghost Soldier
       656908,  // Ramayana: Rise of a Legend
-      1300926, // The Angry Birds Movie 3
       1567605, // Ebenezer
       1286656, // I Play Rocky
       940009,  // Ray Gunn
       1391239, // The Debut
-      1400336, // Focker-in-Law
       1131943, // Madden
       891621,  // Wild Horse Nine
-      1780005, // Surviving Hurricane Otis
-      1371730, // Love Language
-      1561726, // Masterplan
     ];
     const marqueeOrderMap = new Map<number, number>(
       MARQUEE_ORDER.map((id, index) => [id, MARQUEE_ORDER.length - index])
@@ -307,7 +322,7 @@ export default function HomePage() {
 
           {/* New & Upcoming Movies Carousel */}
           <MediaCarousel
-            title="New & Upcoming Movies (2025 - 2026)"
+            title="New & Upcoming Movies (2025 - 2027)"
             items={newMovies}
             viewAllHref="/new-and-popular"
             onOpenModal={handleOpenModal}

@@ -380,6 +380,33 @@ export async function runCatalogSync(
             1727734, // Ali G: Who Iz I?
             1453407, // Gajab Raat
             1375441, // Primetime
+            1137888, // The Man with the Bag
+            1379537, // The Gallerist
+            1078446, // Violent Night 2
+            1280115, // Way of the Warrior Kid
+            1595124, // Steps
+            1480665, // The Hunchback, Soul of Paris
+            1588626, // In a Holidaze
+            1551025, // Guarding Stars
+            1457866, // THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH
+            1452168, // Behemoth!
+            1519780, // Diary of a Wimpy Kid Christmas: The Getaway
+            1584720, // Recep Ivedik 8: On Tab
+            1492198, // Artificial
+            1421903, // Werwulf
+            1255833, // Whalefall
+            1263337, // Heart of the Beast
+            1402181, // Scene
+            1458300, // The Mosquito Bowl
+            1417668, // Star Wars: Starfighter
+            911916,  // Spider-Man: Beyond the Spider-Verse
+            1401586, // Sonic the Hedgehog 4
+            1384758, // Ice Age: Boiling Point
+            1440769, // The Beekeeper 2
+            421892,  // Shrek 5
+            1288438, // Godzilla x Kong: Supernova
+            1177369, // The Legend of Zelda
+            953295,  // Voltron
           ];
           const results = await Promise.all(
             marqueeIds.map((id) => tmdbClient.getMovie(id).catch(() => null))
@@ -411,12 +438,14 @@ export async function runCatalogSync(
         name: "discover_upcoming_2026",
         fetcher: async () => {
           const today = new Date().toISOString().split("T")[0];
-          const [p1, p2, p3] = await Promise.all([
+          const [p1, p2, p3, p27_1, p27_2] = await Promise.all([
             tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 1).catch(() => []),
             tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 2).catch(() => []),
             tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 3).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies("2027-01-01", "2027-12-31", 1).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies("2027-01-01", "2027-12-31", 2).catch(() => []),
           ]);
-          return [...p1, ...p2, ...p3];
+          return [...p1, ...p2, ...p3, ...p27_1, ...p27_2];
         },
       },
     ];
@@ -481,16 +510,16 @@ export async function runCatalogSync(
     }
     // Prioritize high-velocity premier releases at the top of Top 10 Today
     const TOP10_PRIORITY: number[] = [
-      969681,  // Spider-Man: Brand New Day (#1)
-      791523,  // Wildwood (#2)
-      1381071, // Godzilla Minus Zero (#3)
-      1423191, // Resident Evil (#4)
-      1596275, // Drive - The Pretenders (#5)
-      1101412, // Fall 2: Deadpoint (#6)
-      1657630, // The Awakening (#7)
-      1283515, // Verity (#8)
-      1294189, // The Mongoose (#9)
-      1400940, // Clayface (#10)
+      1300968, // The Hunger Games: Sunrise on the Reaping (#1)
+      969681,  // Spider-Man: Brand New Day (#2)
+      1137888, // The Man with the Bag (#3)
+      1379537, // The Gallerist (#4)
+      1078446, // Violent Night 2 (#5)
+      1538497, // Hexed (#6)
+      1280115, // Way of the Warrior Kid (#7)
+      1595124, // Steps (#8)
+      1400940, // Clayface (#9)
+      1255833, // Whalefall (#10)
     ];
     const top10PriorityMap = new Map<number, number>(
       TOP10_PRIORITY.map((id, index) => [id, TOP10_PRIORITY.length - index])
@@ -543,20 +572,20 @@ export async function runCatalogSync(
 
     // Curated high-impact blockbuster priorities for the Featured Hero carousel
     const CURATED_FEATURED_PRIORITY: number[] = [
-      969681,  // Spider-Man: Brand New Day (#1)
-      791523,  // Wildwood (#2)
-      1381071, // Godzilla Minus Zero (#3)
-      1423191, // Resident Evil (#4)
-      1596275, // Drive - The Pretenders (#5)
-      1657630, // The Awakening (#6)
-      1101412, // Fall 2: Deadpoint (#7)
-      1294189, // The Mongoose (#8)
+      1300968, // The Hunger Games: Sunrise on the Reaping (#1)
+      1137888, // The Man with the Bag (#2)
+      1078446, // Violent Night 2 (#3)
+      1538497, // Hexed (#4)
+      1280115, // Way of the Warrior Kid (#5)
+      1379537, // The Gallerist (#6)
+      969681,  // Spider-Man: Brand New Day (#7)
+      1381071, // Godzilla Minus Zero (#8)
+      1595124, // Steps
+      1480665, // The Hunchback, Soul of Paris
+      1255833, // Whalefall
       1400940, // Clayface
-      1148365, // Matchbox the Movie
-      1283515, // Verity
       1003596, // Avengers: Doomsday
       1170608, // Dune: Part Three
-      1300968, // The Hunger Games: Sunrise on the Reaping
     ];
     const featuredPriorityMap = new Map<number, number>(
       CURATED_FEATURED_PRIORITY.map((id, index) => [id, CURATED_FEATURED_PRIORITY.length - index])
@@ -650,11 +679,11 @@ export async function runCatalogSync(
       (raw, idx) => normalizeTMDBItem(raw, "trending_tv", idx + 1)
     );
 
-    // --- CATEGORY E: Upcoming (2025 - 2026) ---
-    // Curated high-anticipation upcoming movies through end of 2026
+    // --- CATEGORY E: Upcoming (2025 - 2027) ---
+    // Curated high-anticipation upcoming movies through 2027
     writeStructuredLog(
       logFileName,
-      "Step 2E: Processing Upcoming Movies (2025 - 2026)..."
+      "Step 2E: Processing Upcoming Movies (2025 - 2027)..."
     );
     const todayStr = new Date().toISOString().split("T")[0];
     const upcomingPool = [
@@ -666,7 +695,7 @@ export async function runCatalogSync(
     for (const item of upcomingPool) {
       const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
       const d = item.release_date || item.first_air_date || "";
-      if (item.id && isMovie && item.poster_path && d >= todayStr && d <= "2026-12-31" && !upcomingMap.has(item.id)) {
+      if (item.id && isMovie && item.poster_path && d >= todayStr && d <= "2027-12-31" && !upcomingMap.has(item.id)) {
         upcomingMap.set(item.id, item);
       }
     }
@@ -683,14 +712,26 @@ export async function runCatalogSync(
     const MARQUEE_PRIORITY: number[] = [
       1003596, // Avengers: Doomsday
       1170608, // Dune: Part Three
+      1260649, // Jumanji: Open World
+      1300926, // The Angry Birds Movie 3
+      1421903, // Werwulf
+      1584720, // Recep Ivedik 8: On Tab
+      1492198, // Artificial
+      1417668, // Star Wars: Starfighter
+      911916,  // Spider-Man: Beyond the Spider-Verse
+      1401586, // Sonic the Hedgehog 4
+      1384758, // Ice Age: Boiling Point
+      1440769, // The Beekeeper 2
+      421892,  // Shrek 5
+      1288438, // Godzilla x Kong: Supernova
+      1177369, // The Legend of Zelda
+      953295,  // Voltron
       1300968, // The Hunger Games: Sunrise on the Reaping
       1381071, // Godzilla Minus Zero
-      1260649, // Jumanji: Open World
       1117898, // The Cat in the Hat
       1538497, // Hexed
       1562642, // Ghost Soldier
       656908,  // Ramayana: Rise of a Legend
-      1300926, // The Angry Birds Movie 3
       1567605, // Ebenezer
       1286656, // I Play Rocky
       940009,  // Ray Gunn

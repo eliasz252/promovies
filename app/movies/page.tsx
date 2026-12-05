@@ -119,7 +119,7 @@ export default function MoviesPage() {
                   eraFilter === "latest" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-white"
                 }`}
               >
-                2024–2026
+                2024–2027
               </button>
             </div>
 

@@ -1,6 +1,7 @@
 import { Genre, MediaItem } from "@/types/tmdb";
 import { NETOUT_IMPORTED_MOVIES } from "./netoutMovies";
 import { NETOUT_IMPORTED_CATALOG } from "./netoutCatalog";
+import { NEW_RELEASES_CATALOG } from "./newReleases";
 
 export const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p";
 
@@ -835,6 +836,7 @@ const RAW_MOCK_MEDIA_ITEMS: MediaItem[] = [
   },
 
   // --- 2026 LATEST HIT HEADLINERS (TRENDING WORLDWIDE) ---
+  ...NEW_RELEASES_CATALOG,
   {
     id: 1780005,
     title: "Surviving Hurricane Otis",

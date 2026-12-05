@@ -205,9 +205,11 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=1`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=2`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=3`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=1`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-09-01&primary_release_date.lte=2026-12-31&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2027&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2027&page=2`,
       `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2025&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
@@ -292,6 +294,33 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       1244523, // Beware Boiúna
       1727734, // Ali G: Who Iz I?
       1400837, // Other Mommy
+      1137888, // The Man with the Bag
+      1379537, // The Gallerist
+      1078446, // Violent Night 2
+      1280115, // Way of the Warrior Kid
+      1595124, // Steps
+      1480665, // The Hunchback, Soul of Paris
+      1588626, // In a Holidaze
+      1551025, // Guarding Stars
+      1457866, // THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH
+      1452168, // Behemoth!
+      1519780, // Diary of a Wimpy Kid Christmas: The Getaway
+      1584720, // Recep Ivedik 8: On Tab
+      1492198, // Artificial
+      1421903, // Werwulf
+      1255833, // Whalefall
+      1263337, // Heart of the Beast
+      1402181, // Scene
+      1458300, // The Mosquito Bowl
+      1417668, // Star Wars: Starfighter
+      911916,  // Spider-Man: Beyond the Spider-Verse
+      1401586, // Sonic the Hedgehog 4
+      1384758, // Ice Age: Boiling Point
+      1440769, // The Beekeeper 2
+      421892,  // Shrek 5
+      1288438, // Godzilla x Kong: Supernova
+      1177369, // The Legend of Zelda
+      953295,  // Voltron
     ];
     for (const pid of PRIORITY_2026_IDS) {
       if (!movieMap.has(pid)) {
