@@ -1,9 +1,14 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { SyncedMovie } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "promovies-data");
 const MOVIES_FILE = path.join(DATA_DIR, "synced-movies.json");
+const TMP_MOVIES_FILE = path.join(TMP_DATA_DIR, "synced-movies.json");
+
+let memoryMovies: SyncedMovie[] | null = null;
 
 function ensureDirectoryExists(dirPath: string) {
   if (!fs.existsSync(dirPath)) {
@@ -12,17 +17,33 @@ function ensureDirectoryExists(dirPath: string) {
 }
 
 /**
- * Loads all synced movies from data/synced-movies.json
+ * Loads all synced movies from memory or newest synced-movies.json
  */
 export function getAllSyncedMovies(): SyncedMovie[] {
+  if (memoryMovies) {
+    return memoryMovies;
+  }
   try {
-    ensureDirectoryExists(DATA_DIR);
-    if (!fs.existsSync(MOVIES_FILE)) {
+    const hasPrimary = fs.existsSync(MOVIES_FILE);
+    const hasTmp = fs.existsSync(/*turbopackIgnore: true*/ TMP_MOVIES_FILE);
+    const useTmp =
+      hasPrimary && hasTmp
+        ? fs.statSync(/*turbopackIgnore: true*/ TMP_MOVIES_FILE).mtimeMs >
+          fs.statSync(MOVIES_FILE).mtimeMs
+        : hasTmp;
+
+    let raw = "";
+    if (useTmp) {
+      raw = fs.readFileSync(/*turbopackIgnore: true*/ TMP_MOVIES_FILE, "utf-8");
+    } else if (hasPrimary) {
+      raw = fs.readFileSync(MOVIES_FILE, "utf-8");
+    } else {
       return [];
     }
-    const raw = fs.readFileSync(MOVIES_FILE, "utf-8");
     if (!raw.trim()) return [];
-    return JSON.parse(raw) as SyncedMovie[];
+    const parsed = JSON.parse(raw) as SyncedMovie[];
+    memoryMovies = parsed;
+    return parsed;
   } catch (err) {
     console.error("[Store] Failed to read synced-movies.json:", err);
     return [];
@@ -39,24 +60,34 @@ export function getMovieByTmdbId(tmdbId: number): SyncedMovie | undefined {
 
 /**
  * Robustly saves all movies to data/synced-movies.json with retries on Windows EPERM
+ * and automatic /tmp + in-memory fallback on read-only serverless filesystems.
  */
 export function saveAllSyncedMovies(movies: SyncedMovie[]): void {
-  ensureDirectoryExists(DATA_DIR);
+  memoryMovies = movies;
   const content = JSON.stringify(movies, null, 2);
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
+      ensureDirectoryExists(DATA_DIR);
       fs.writeFileSync(MOVIES_FILE, content, "utf-8");
       return;
     } catch (err: any) {
       if ((err.code === "EPERM" || err.code === "EBUSY") && attempt < 3) {
-        // Wait 100ms before retry to let Windows file lock release
         const waitMs = 100 * attempt;
         const now = Date.now();
         while (Date.now() - now < waitMs) {
           // busy wait
         }
         continue;
+      }
+      if (err.code === "EROFS" || err.code === "EACCES" || err.code === "EPERM") {
+        try {
+          ensureDirectoryExists(TMP_DATA_DIR);
+          fs.writeFileSync(TMP_MOVIES_FILE, content, "utf-8");
+        } catch {
+          // In-memory cache already updated
+        }
+        return;
       }
       throw err;
     }

@@ -27,8 +27,8 @@ export function writeLog(logFileName: string, message: string) {
     const logPath = path.join(LOGS_DIR, logFileName);
     const timestamp = new Date().toISOString();
     fs.appendFileSync(logPath, `[${timestamp}] ${message}\n`, "utf-8");
-  } catch (err) {
-    console.error("Failed to write to log file:", err);
+  } catch {
+    // Ignore on read-only serverless filesystems
   }
 }
 
@@ -187,8 +187,17 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
   }
 
   try {
-    // 1. Fetch newly released & upcoming & trending movies from TMDB
+    // 1. Fetch newly released & upcoming & trending movies dynamically from TMDB
     writeLog(logFileName, "Step 1: Fetching now_playing, upcoming, and daily trending discovery feeds...");
+
+    const nowDate = new Date();
+    const currentYear = nowDate.getUTCFullYear();
+    const prevYear = currentYear - 1;
+    const nextYear = currentYear + 1;
+    const recentStart = new Date(nowDate.getTime() - 60 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .split("T")[0];
+    const upcomingWindowEnd = `${nextYear}-12-31`;
 
     const endpoints = [
       `${TMDB_BASE_URL}/movie/now_playing?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
@@ -202,15 +211,15 @@ export async function runMovieSync(options: { downloadImages?: boolean } = {}): 
       `${TMDB_BASE_URL}/trending/movie/day?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
       `${TMDB_BASE_URL}/trending/movie/week?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
       `${TMDB_BASE_URL}/trending/movie/week?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=1`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2026&page=3`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=1`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=2026-11-01&primary_release_date.lte=2026-12-31&page=3`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2027&page=1`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2027&page=2`,
-      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=2025&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${currentYear}&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${currentYear}&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${currentYear}&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=${recentStart}&primary_release_date.lte=${upcomingWindowEnd}&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=${recentStart}&primary_release_date.lte=${upcomingWindowEnd}&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_date.gte=${recentStart}&primary_release_date.lte=${upcomingWindowEnd}&page=3`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${nextYear}&page=1`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${nextYear}&page=2`,
+      `${TMDB_BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&language=en-US&sort_by=popularity.desc&primary_release_year=${prevYear}&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`,
       `${TMDB_BASE_URL}/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=2`,
     ];

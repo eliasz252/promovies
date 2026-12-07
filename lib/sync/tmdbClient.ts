@@ -186,6 +186,28 @@ export const tmdbClient = {
   },
 
   /**
+   * 1b. /trending/movie/week
+   */
+  async getTrendingMoviesWeek(page = 1): Promise<TMDBRawItem[]> {
+    const data = await tmdbFetchWithRetry<{ results: TMDBRawItem[] }>(
+      "/trending/movie/week",
+      { page }
+    );
+    return (data.results || []).map((m) => ({ ...m, media_type: "movie" }));
+  },
+
+  /**
+   * 1c. /movie/popular
+   */
+  async getPopularMovies(page = 1): Promise<TMDBRawItem[]> {
+    const data = await tmdbFetchWithRetry<{ results: TMDBRawItem[] }>(
+      "/movie/popular",
+      { page }
+    );
+    return (data.results || []).map((m) => ({ ...m, media_type: "movie" }));
+  },
+
+  /**
    * 2. /trending/tv/day
    */
   async getTrendingTvDay(page = 1): Promise<TMDBRawItem[]> {

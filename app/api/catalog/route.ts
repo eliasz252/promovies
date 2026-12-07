@@ -27,10 +27,11 @@ export async function GET(request: NextRequest) {
     const activeOnly = searchParams.get("includeInactive") !== "true";
     const forceRefresh = searchParams.get("refresh") === "true";
 
-    // Check data freshness: if stale (>4 hours) or empty, trigger sync
+    // Check data freshness: if stale (>12 hours) or empty, trigger live sync
     const lastSync = getLastSyncTime();
     const now = Date.now();
-    const isStale = !lastSync || now - lastSync > 4 * 60 * 60 * 1000;
+    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+    const isStale = !lastSync || now - lastSync > TWELVE_HOURS_MS;
 
     let all = getAllCatalogItems().filter((item) => (activeOnly ? item.is_active : true));
 
@@ -104,6 +105,8 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       total_active: all.length,
+      last_synced_at: lastSync ? new Date(lastSync).toISOString() : null,
+      sync_interval_hours: 12,
       catalog: grouped,
     });
   } catch (err: any) {

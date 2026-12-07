@@ -3,7 +3,10 @@ import { MOCK_MEDIA_ITEMS, GENRES_LIST, getKidsContent } from "@/lib/tmdb/mockDa
 import { MediaItem } from "@/types/tmdb";
 
 const TMDB_OFFICIAL_BASE = process.env.TMDB_API_BASE_URL || "https://api.themoviedb.org/3";
-const TMDB_API_KEY = process.env.TMDB_API_KEY;
+const TMDB_API_KEY =
+  process.env.TMDB_API_KEY ||
+  process.env.NEXT_PUBLIC_TMDB_API_KEY ||
+  "4e44d9029b1270a757cddc766a1bcb63";
 
 // Live TMDB Open Proxies from NetOut (No API Key Required)
 const TMDB_PRIMARY_BASE = "https://db.wecollege.net/3";

@@ -1,4 +1,5 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import {
   CatalogCategory,
@@ -8,9 +9,16 @@ import {
 } from "./catalogTypes";
 
 const DATA_DIR = path.join(process.cwd(), "data");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "promovies-data");
 const CATALOG_FILE = path.join(DATA_DIR, "synced-catalog.json");
+const TMP_CATALOG_FILE = path.join(TMP_DATA_DIR, "synced-catalog.json");
 const SYNC_LOGS_FILE = path.join(DATA_DIR, "sync-history.json");
+const TMP_SYNC_LOGS_FILE = path.join(TMP_DATA_DIR, "sync-history.json");
 const LOGS_DIR = path.join(process.cwd(), "logs");
+
+let memoryCatalog: CatalogItem[] | null = null;
+let memoryLastSyncTime: number | null = null;
+let memoryHistory: SyncStats[] | null = null;
 
 function ensureDirectory(dirPath: string) {
   if (!fs.existsSync(dirPath)) {
@@ -18,18 +26,38 @@ function ensureDirectory(dirPath: string) {
   }
 }
 
+function isTmpNewer(primaryPath: string, tmpPath: string): boolean {
+  const hasPrimary = fs.existsSync(primaryPath);
+  const hasTmp = fs.existsSync(/*turbopackIgnore: true*/ tmpPath);
+  if (hasPrimary && hasTmp) {
+    return (
+      fs.statSync(/*turbopackIgnore: true*/ tmpPath).mtimeMs >
+      fs.statSync(primaryPath).mtimeMs
+    );
+  }
+  return hasTmp;
+}
+
 /**
- * Reads all catalog items from the storage file
+ * Reads all catalog items from memory or the newest storage file
  */
 export function getAllCatalogItems(): CatalogItem[] {
+  if (memoryCatalog) {
+    return memoryCatalog;
+  }
   try {
-    ensureDirectory(DATA_DIR);
-    if (!fs.existsSync(CATALOG_FILE)) {
+    let raw = "";
+    if (isTmpNewer(CATALOG_FILE, TMP_CATALOG_FILE)) {
+      raw = fs.readFileSync(/*turbopackIgnore: true*/ TMP_CATALOG_FILE, "utf-8");
+    } else if (fs.existsSync(CATALOG_FILE)) {
+      raw = fs.readFileSync(CATALOG_FILE, "utf-8");
+    } else {
       return [];
     }
-    const raw = fs.readFileSync(CATALOG_FILE, "utf-8");
     if (!raw.trim()) return [];
-    return JSON.parse(raw) as CatalogItem[];
+    const parsed = JSON.parse(raw) as CatalogItem[];
+    memoryCatalog = parsed;
+    return parsed;
   } catch (err) {
     console.error("[CatalogStore] Error reading synced-catalog.json:", err);
     return [];
@@ -40,21 +68,31 @@ export function getAllCatalogItems(): CatalogItem[] {
  * Returns the epoch timestamp in ms of the last successful sync, or null if never synced
  */
 export function getLastSyncTime(): number | null {
+  if (memoryLastSyncTime !== null) {
+    return memoryLastSyncTime;
+  }
   try {
-    ensureDirectory(DATA_DIR);
-    if (fs.existsSync(SYNC_LOGS_FILE)) {
-      const raw = fs.readFileSync(SYNC_LOGS_FILE, "utf-8");
-      if (raw.trim()) {
-        const history = JSON.parse(raw);
-        if (Array.isArray(history) && history.length > 0 && history[0].completed_at) {
-          const t = new Date(history[0].completed_at).getTime();
-          if (!isNaN(t)) return t;
+    let rawHistory = "";
+    if (isTmpNewer(SYNC_LOGS_FILE, TMP_SYNC_LOGS_FILE)) {
+      rawHistory = fs.readFileSync(/*turbopackIgnore: true*/ TMP_SYNC_LOGS_FILE, "utf-8");
+    } else if (fs.existsSync(SYNC_LOGS_FILE)) {
+      rawHistory = fs.readFileSync(SYNC_LOGS_FILE, "utf-8");
+    }
+    if (rawHistory.trim()) {
+      const history = JSON.parse(rawHistory);
+      if (Array.isArray(history) && history.length > 0 && history[0].completed_at) {
+        const t = new Date(history[0].completed_at).getTime();
+        if (!isNaN(t)) {
+          memoryLastSyncTime = t;
+          return t;
         }
       }
     }
+    if (isTmpNewer(CATALOG_FILE, TMP_CATALOG_FILE)) {
+      return fs.statSync(/*turbopackIgnore: true*/ TMP_CATALOG_FILE).mtimeMs;
+    }
     if (fs.existsSync(CATALOG_FILE)) {
-      const stat = fs.statSync(CATALOG_FILE);
-      return stat.mtimeMs;
+      return fs.statSync(CATALOG_FILE).mtimeMs;
     }
     return null;
   } catch {
@@ -96,8 +134,8 @@ export function writeStructuredLog(logFileName: string, message: string) {
     const logPath = path.join(LOGS_DIR, logFileName);
     const timestamp = new Date().toISOString();
     fs.appendFileSync(logPath, `[${timestamp}] ${message}\n`, "utf-8");
-  } catch (err) {
-    console.error("[CatalogStore] Failed to write log:", err);
+  } catch {
+    // Ignore on read-only serverless filesystems (e.g. Vercel)
   }
 }
 
@@ -225,31 +263,51 @@ export class CatalogTransaction {
   }
 
   /**
-   * Atomically commits transaction to disk using a temporary file and rename
+   * Atomically commits transaction to disk (with serverless /tmp + memory fallback)
    */
   public commit(): void {
     if (this.isCommitted || this.isRolledBack) return;
 
-    ensureDirectory(DATA_DIR);
-    const tempFile = path.join(
-      DATA_DIR,
-      `synced-catalog.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`
-    );
+    const payload = JSON.stringify(this.workingItems, null, 2);
+    memoryCatalog = this.workingItems;
+    memoryLastSyncTime = Date.now();
+
+    const writeAtomic = (dir: string, targetFile: string) => {
+      ensureDirectory(dir);
+      const tempFile = path.join(
+        dir,
+        `synced-catalog.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`
+      );
+      try {
+        fs.writeFileSync(tempFile, payload, "utf-8");
+        fs.renameSync(tempFile, targetFile);
+      } catch (err) {
+        if (fs.existsSync(tempFile)) {
+          try {
+            fs.unlinkSync(tempFile);
+          } catch {
+            // Ignore cleanup failure
+          }
+        }
+        throw err;
+      }
+    };
 
     try {
-      fs.writeFileSync(
-        tempFile,
-        JSON.stringify(this.workingItems, null, 2),
-        "utf-8"
-      );
-      // Atomic rename replaces the existing file instantaneously
-      fs.renameSync(tempFile, CATALOG_FILE);
+      writeAtomic(DATA_DIR, CATALOG_FILE);
       this.isCommitted = true;
-    } catch (err) {
-      if (fs.existsSync(tempFile)) {
-        fs.unlinkSync(tempFile);
+    } catch (primaryErr: any) {
+      // On read-only serverless hosts (Vercel), fall back cleanly to /tmp + memory
+      try {
+        writeAtomic(TMP_DATA_DIR, TMP_CATALOG_FILE);
+        this.isCommitted = true;
+      } catch {
+        console.warn(
+          "[CatalogStore] Read-only filesystem; using in-memory catalog cache:",
+          primaryErr?.code || primaryErr?.message
+        );
+        this.isCommitted = true;
       }
-      throw new Error(`Failed to commit catalog transaction: ${err}`);
     }
   }
 
@@ -266,20 +324,38 @@ export class CatalogTransaction {
  */
 export function saveSyncHistoryLog(stats: SyncStats): void {
   try {
-    ensureDirectory(DATA_DIR);
-    let history: SyncStats[] = [];
-    if (fs.existsSync(SYNC_LOGS_FILE)) {
-      const raw = fs.readFileSync(SYNC_LOGS_FILE, "utf-8");
+    let history: SyncStats[] = memoryHistory ? [...memoryHistory] : [];
+    if (history.length === 0) {
+      let raw = "";
+      if (isTmpNewer(SYNC_LOGS_FILE, TMP_SYNC_LOGS_FILE)) {
+        raw = fs.readFileSync(/*turbopackIgnore: true*/ TMP_SYNC_LOGS_FILE, "utf-8");
+      } else if (fs.existsSync(SYNC_LOGS_FILE)) {
+        raw = fs.readFileSync(SYNC_LOGS_FILE, "utf-8");
+      }
       if (raw.trim()) history = JSON.parse(raw);
     }
 
     history.unshift(stats);
     if (history.length > 50) history = history.slice(0, 50); // Keep last 50 runs
+    memoryHistory = history;
+    if (stats.completed_at) {
+      const parsedTime = new Date(stats.completed_at).getTime();
+      if (!isNaN(parsedTime)) memoryLastSyncTime = parsedTime;
+    }
 
-    const tempFile = path.join(DATA_DIR, `sync-history.${Date.now()}.tmp`);
-    fs.writeFileSync(tempFile, JSON.stringify(history, null, 2), "utf-8");
-    fs.renameSync(tempFile, SYNC_LOGS_FILE);
+    const payload = JSON.stringify(history, null, 2);
+    try {
+      ensureDirectory(DATA_DIR);
+      const tempFile = path.join(DATA_DIR, `sync-history.${Date.now()}.tmp`);
+      fs.writeFileSync(tempFile, payload, "utf-8");
+      fs.renameSync(tempFile, SYNC_LOGS_FILE);
+    } catch {
+      ensureDirectory(TMP_DATA_DIR);
+      const tempFile = path.join(TMP_DATA_DIR, `sync-history.${Date.now()}.tmp`);
+      fs.writeFileSync(tempFile, payload, "utf-8");
+      fs.renameSync(tempFile, TMP_SYNC_LOGS_FILE);
+    }
   } catch (err) {
-    console.error("[CatalogStore] Failed to save sync history log:", err);
+    console.warn("[CatalogStore] Could not persist sync history to disk:", err);
   }
 }

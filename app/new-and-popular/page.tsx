@@ -51,10 +51,11 @@ export default function NewAndPopularPage() {
   }, [items]);
 
   const comingSoon = useMemo(() => {
+    const minDate = `${new Date().getFullYear() - 1}-01-01`;
     return [...items]
       .filter((m) => {
         const date = m.release_date || m.first_air_date || "";
-        return date >= "2025-01-01";
+        return date >= minDate;
       })
       .sort((a, b) => {
         const dateA = a.release_date || a.first_air_date || "";

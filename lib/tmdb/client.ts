@@ -19,9 +19,10 @@ export function getTMDBLogoUrl(path: string | null | undefined, size: "w300" | "
 
 export async function fetchFromTMDB<T>(path: string, params: Record<string, string | number | boolean> = {}): Promise<T> {
   const isServer = typeof window === "undefined";
-  const baseUrl = isServer
-    ? (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000") + "/api/tmdb"
-    : "/api/tmdb";
+  const serverOrigin =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+  const baseUrl = isServer ? `${serverOrigin}/api/tmdb` : "/api/tmdb";
 
   const url = new URL(`${baseUrl}/${path.replace(/^\//, "")}`);
   Object.entries(params).forEach(([key, val]) => {

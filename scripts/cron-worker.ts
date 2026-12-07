@@ -2,14 +2,14 @@
 
 /**
  * ProMovies Automated Cron Daemon Worker
- * Runs every 6 hours (configurable via SYNC_INTERVAL_HOURS)
+ * Runs every 12 hours (configurable via SYNC_INTERVAL_HOURS)
  *
  * Usage:
  *   npx tsx scripts/cron-worker.ts
  *   npm run sync:cron
  *
  * Environment variables:
- *   SYNC_INTERVAL_HOURS: Frequency in hours (default: 6)
+ *   SYNC_INTERVAL_HOURS: Frequency in hours (default: 12)
  *   RUN_ON_STARTUP: Whether to run immediately on startup (default: true)
  *   TMDB_API_KEY: TMDB API key
  *   DISCORD_WEBHOOK_URL: Discord webhook for new movie notifications
@@ -33,7 +33,7 @@ for (const envFile of [".env.local", ".env"]) {
 import { runMovieSync } from "../lib/sync/movieSyncEngine";
 import { runCatalogSync } from "../lib/sync/catalogSyncEngine";
 
-const INTERVAL_HOURS = parseFloat(process.env.SYNC_INTERVAL_HOURS || "6");
+const INTERVAL_HOURS = parseFloat(process.env.SYNC_INTERVAL_HOURS || "12");
 const INTERVAL_MS = INTERVAL_HOURS * 60 * 60 * 1000;
 const RUN_ON_STARTUP = process.env.RUN_ON_STARTUP !== "false";
 
@@ -49,7 +49,7 @@ async function executeScheduledSync() {
   isRunning = true;
   const startedAt = new Date();
   console.log("\n=======================================================");
-  console.log(`⏰ [Cron Worker] Automated 6-Hour Content Sync Triggered`);
+  console.log(`⏰ [Cron Worker] Automated ${INTERVAL_HOURS}-Hour Content Sync Triggered`);
   console.log(`🕒 Timestamp: ${startedAt.toLocaleString()}`);
   console.log("=======================================================");
 
@@ -102,7 +102,7 @@ process.on("SIGTERM", () => {
 
 async function start() {
   console.log("\n=======================================================");
-  console.log("🤖 PROMOVIES AUTOMATED 6-HOUR CRON DAEMON INITIALIZED");
+  console.log(`🤖 PROMOVIES AUTOMATED ${INTERVAL_HOURS}-HOUR CRON DAEMON INITIALIZED`);
   console.log(`🕒 Frequency: Every ${INTERVAL_HOURS} hours`);
   console.log(`📢 Discord Webhook: ${process.env.DISCORD_WEBHOOK_URL ? "Configured ✅" : "Not configured (optional)"}`);
   console.log(`🔑 TMDB API Key:    ${process.env.TMDB_API_KEY ? "Configured ✅" : "Using failover proxies / mock"}`);

@@ -236,6 +236,17 @@ export async function runCatalogSync(
       "Step 1: Fetching discovery feeds with concurrency limit 3..."
     );
 
+    const nowDate = new Date();
+    const shiftDateStr = (deltaDays: number) =>
+      new Date(nowDate.getTime() + deltaDays * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .split("T")[0];
+    const todayStr = shiftDateStr(0);
+    const currentYear = nowDate.getUTCFullYear();
+    const nextYear = currentYear + 1;
+    const prevYear = currentYear - 1;
+    const nextYearEndStr = `${nextYear}-12-31`;
+
     const feedTasks = [
       {
         name: "trending_movies",
@@ -246,6 +257,26 @@ export async function runCatalogSync(
             tmdbClient.getTrendingMoviesDay(3).catch(() => []),
           ]);
           return [...p1, ...p2, ...p3];
+        },
+      },
+      {
+        name: "trending_movies_week",
+        fetcher: async () => {
+          const [p1, p2] = await Promise.all([
+            tmdbClient.getTrendingMoviesWeek(1).catch(() => []),
+            tmdbClient.getTrendingMoviesWeek(2).catch(() => []),
+          ]);
+          return [...p1, ...p2];
+        },
+      },
+      {
+        name: "popular_movies",
+        fetcher: async () => {
+          const [p1, p2] = await Promise.all([
+            tmdbClient.getPopularMovies(1).catch(() => []),
+            tmdbClient.getPopularMovies(2).catch(() => []),
+          ]);
+          return [...p1, ...p2];
         },
       },
       {
@@ -415,37 +446,47 @@ export async function runCatalogSync(
         },
       },
       {
-        name: "discover_movies_2026",
+        name: "discover_movies_current",
         fetcher: async () => {
           const [p1, p2] = await Promise.all([
-            tmdbClient.getDiscoverMovies(2026, 1).catch(() => []),
-            tmdbClient.getDiscoverMovies(2026, 2).catch(() => []),
+            tmdbClient.getDiscoverMovies(currentYear, 1).catch(() => []),
+            tmdbClient.getDiscoverMovies(currentYear, 2).catch(() => []),
           ]);
           return [...p1, ...p2];
         },
       },
       {
-        name: "discover_movies_2025",
+        name: "discover_movies_prev",
         fetcher: async () => {
+          const [p1] = await Promise.all([
+            tmdbClient.getDiscoverMovies(prevYear, 1).catch(() => []),
+          ]);
+          return [...p1];
+        },
+      },
+      {
+        name: "discover_recent_releases",
+        fetcher: async () => {
+          const recentStart = shiftDateStr(-45);
+          const recentEnd = shiftDateStr(14);
           const [p1, p2] = await Promise.all([
-            tmdbClient.getDiscoverMovies(2025, 1).catch(() => []),
-            tmdbClient.getDiscoverMovies(2025, 2).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(recentStart, recentEnd, 1).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(recentStart, recentEnd, 2).catch(() => []),
           ]);
           return [...p1, ...p2];
         },
       },
       {
-        name: "discover_upcoming_2026",
+        name: "discover_upcoming",
         fetcher: async () => {
-          const today = new Date().toISOString().split("T")[0];
-          const [p1, p2, p3, p27_1, p27_2] = await Promise.all([
-            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 1).catch(() => []),
-            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 2).catch(() => []),
-            tmdbClient.getDiscoverUpcomingMovies(today, "2026-12-31", 3).catch(() => []),
-            tmdbClient.getDiscoverUpcomingMovies("2027-01-01", "2027-12-31", 1).catch(() => []),
-            tmdbClient.getDiscoverUpcomingMovies("2027-01-01", "2027-12-31", 2).catch(() => []),
+          const [p1, p2, p3, pNext1, pNext2] = await Promise.all([
+            tmdbClient.getDiscoverUpcomingMovies(todayStr, `${currentYear}-12-31`, 1).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(todayStr, `${currentYear}-12-31`, 2).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(todayStr, `${currentYear}-12-31`, 3).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(`${nextYear}-01-01`, nextYearEndStr, 1).catch(() => []),
+            tmdbClient.getDiscoverUpcomingMovies(`${nextYear}-01-01`, nextYearEndStr, 2).catch(() => []),
           ]);
-          return [...p1, ...p2, ...p3, ...p27_1, ...p27_2];
+          return [...p1, ...p2, ...p3, ...pNext1, ...pNext2];
         },
       },
     ];
@@ -479,26 +520,53 @@ export async function runCatalogSync(
     // STEP 2: Process Category Logic
     // -------------------------------------------------------------------------
 
+    // Build live feed rank lookup sets for dynamic Featured & Top 10 rotation
+    const trendingDayRank = new Map<number, number>();
+    (feeds.trending_movies || []).forEach((m, i) => {
+      if (m.id && !trendingDayRank.has(m.id)) trendingDayRank.set(m.id, i);
+    });
+    const trendingWeekIds = new Set<number>(
+      (feeds.trending_movies_week || []).map((m) => m.id).filter(Boolean)
+    );
+    const nowPlayingRank = new Map<number, number>();
+    (feeds.now_playing || []).forEach((m, i) => {
+      if (m.id && !nowPlayingRank.has(m.id)) nowPlayingRank.set(m.id, i);
+    });
+
+    const getRecencyBoost = (releaseDate?: string): number => {
+      if (!releaseDate) return 0;
+      if (releaseDate >= shiftDateStr(-30) && releaseDate <= shiftDateStr(7)) return 160;
+      if (releaseDate >= shiftDateStr(-60) && releaseDate <= shiftDateStr(14)) return 110;
+      if (releaseDate >= shiftDateStr(-120) && releaseDate <= shiftDateStr(21)) return 65;
+      if (releaseDate >= shiftDateStr(-240)) return 25;
+      return 0;
+    };
+
     // --- CATEGORY A: Top 10 Today ---
-    // Pure New Movies from TMDB's daily trending feed, ranked 1–10
-    writeStructuredLog(logFileName, "Step 2A: Processing Top 10 Today (New Movies)...");
+    // Live New Movies from TMDB's daily trending & now_playing feeds, dynamically ranked 1–10
+    writeStructuredLog(logFileName, "Step 2A: Processing Top 10 Today (Dynamic Live Ranking)...");
+    const recentCutoffTop10 = shiftDateStr(-365);
+    const top10MaxDate = shiftDateStr(7);
     const top10Combined = [
-      ...(feeds.priority_marquee_movies || []),
       ...(feeds.trending_movies || []),
       ...(feeds.now_playing || []),
-      ...(feeds.discover_movies_2026 || []),
-      ...(feeds.discover_movies_2025 || []),
+      ...(feeds.discover_recent_releases || []),
+      ...(feeds.trending_movies_week || []),
+      ...(feeds.popular_movies || []),
+      ...(feeds.discover_movies_current || []),
+      ...(feeds.priority_marquee_movies || []),
     ];
     const top10Map = new Map<number, TMDBRawItem>();
     for (const item of top10Combined) {
       const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
-      const isNew = (item.release_date || "") >= "2024-01-01";
-      const hasRating = (item.vote_average || 0) > 0 && (item.vote_count || 0) > 0;
-      if (item.id && isMovie && item.poster_path && item.backdrop_path && isNew && hasRating && !top10Map.has(item.id)) {
+      const rel = item.release_date || "";
+      const isRecent = rel >= recentCutoffTop10 && rel <= top10MaxDate;
+      const hasRating = (item.vote_average || 0) > 0 && (item.vote_count || 0) >= 5;
+      if (item.id && isMovie && item.poster_path && item.backdrop_path && isRecent && hasRating && !top10Map.has(item.id)) {
         top10Map.set(item.id, item);
       }
     }
-    // Fallback if needed: fill remaining slots
+    // Fallback if needed: relax date/rating constraints to guarantee 10 items
     if (top10Map.size < 10) {
       for (const item of top10Combined) {
         const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
@@ -508,29 +576,21 @@ export async function runCatalogSync(
         }
       }
     }
-    // Prioritize high-velocity premier releases at the top of Top 10 Today
-    const TOP10_PRIORITY: number[] = [
-      1300968, // The Hunger Games: Sunrise on the Reaping (#1)
-      969681,  // Spider-Man: Brand New Day (#2)
-      1137888, // The Man with the Bag (#3)
-      1379537, // The Gallerist (#4)
-      1078446, // Violent Night 2 (#5)
-      1538497, // Hexed (#6)
-      1280115, // Way of the Warrior Kid (#7)
-      1595124, // Steps (#8)
-      1400940, // Clayface (#9)
-      1255833, // Whalefall (#10)
-    ];
-    const top10PriorityMap = new Map<number, number>(
-      TOP10_PRIORITY.map((id, index) => [id, TOP10_PRIORITY.length - index])
-    );
 
-    const sortedTop10 = Array.from(top10Map.values()).sort((a, b) => {
-      const pA = top10PriorityMap.get(a.id) || 0;
-      const pB = top10PriorityMap.get(b.id) || 0;
-      if (pA !== pB) return pB - pA;
-      return (b.popularity || 0) - (a.popularity || 0);
-    });
+    const scoreTop10Item = (m: TMDBRawItem): number => {
+      const dayIdx = trendingDayRank.get(m.id);
+      const npIdx = nowPlayingRank.get(m.id);
+      const dayBoost = dayIdx !== undefined ? Math.max(20, 200 - dayIdx * 6) : 0;
+      const npBoost = npIdx !== undefined ? Math.max(15, 140 - npIdx * 4) : 0;
+      const weekBoost = trendingWeekIds.has(m.id) ? 45 : 0;
+      const recency = getRecencyBoost(m.release_date);
+      const voteBonus = (m.vote_count || 0) >= 20 ? (m.vote_average || 0) * 12 : 0;
+      return (m.popularity || 0) + dayBoost + npBoost + weekBoost + recency + voteBonus;
+    };
+
+    const sortedTop10 = Array.from(top10Map.values()).sort(
+      (a, b) => scoreTop10Item(b) - scoreTop10Item(a)
+    );
     const top10Candidates = sortedTop10.slice(0, 10);
 
     const top10Items: Omit<CatalogItem, "created_at" | "updated_at">[] =
@@ -539,111 +599,96 @@ export async function runCatalogSync(
       );
 
     // --- CATEGORY B: Featured Pool ---
-    // Top 8 NEW MOVIES for the hero banner: must have high-res backdrop, release date >= 2025/2026, and stylized title logo
+    // Top 8 NEW MOVIES for the hero banner: automatically rotates every 12h based on live trending, recency & logos
     writeStructuredLog(
       logFileName,
-      "Step 2B: Processing Featured Pool (New Movies) & fetching stylized title logos..."
+      "Step 2B: Processing Featured Pool (Dynamic Live Rotation) & fetching stylized title logos..."
     );
+    const featuredMinDate = shiftDateStr(-240);
+    const featuredMaxDate = shiftDateStr(30);
     const featuredPool = [
-      ...(feeds.priority_marquee_movies || []),
-      ...(feeds.discover_movies_2026 || []),
-      ...(feeds.discover_movies_2025 || []),
-      ...(feeds.upcoming || []),
-      ...(feeds.now_playing || []),
       ...(feeds.trending_movies || []),
+      ...(feeds.now_playing || []),
+      ...(feeds.discover_recent_releases || []),
+      ...(feeds.trending_movies_week || []),
+      ...(feeds.popular_movies || []),
+      ...(feeds.discover_movies_current || []),
+      ...(feeds.upcoming || []),
+      ...(feeds.priority_marquee_movies || []),
     ];
     const featuredMap = new Map<number, TMDBRawItem>();
     for (const item of featuredPool) {
       const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
-      const isNew = (item.release_date || "") >= "2025-01-01";
-      if (item.id && isMovie && item.backdrop_path && item.poster_path && isNew && !featuredMap.has(item.id)) {
+      const rel = item.release_date || "";
+      const isFresh = rel >= featuredMinDate && rel <= featuredMaxDate;
+      if (item.id && isMovie && item.backdrop_path && item.poster_path && isFresh && !featuredMap.has(item.id)) {
         featuredMap.set(item.id, item);
       }
     }
-    if (featuredMap.size < 8) {
+    if (featuredMap.size < 14) {
       for (const item of featuredPool) {
         const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
-        if (item.id && isMovie && item.backdrop_path && !featuredMap.has(item.id)) {
+        if (item.id && isMovie && item.backdrop_path && item.poster_path && !featuredMap.has(item.id)) {
           featuredMap.set(item.id, item);
-          if (featuredMap.size >= 8) break;
+          if (featuredMap.size >= 14) break;
         }
       }
     }
 
-    // Curated high-impact blockbuster priorities for the Featured Hero carousel
-    const CURATED_FEATURED_PRIORITY: number[] = [
-      1300968, // The Hunger Games: Sunrise on the Reaping (#1)
-      1137888, // The Man with the Bag (#2)
-      1078446, // Violent Night 2 (#3)
-      1538497, // Hexed (#4)
-      1280115, // Way of the Warrior Kid (#5)
-      1379537, // The Gallerist (#6)
-      969681,  // Spider-Man: Brand New Day (#7)
-      1381071, // Godzilla Minus Zero (#8)
-      1595124, // Steps
-      1480665, // The Hunchback, Soul of Paris
-      1255833, // Whalefall
-      1400940, // Clayface
-      1003596, // Avengers: Doomsday
-      1170608, // Dune: Part Three
-    ];
-    const featuredPriorityMap = new Map<number, number>(
-      CURATED_FEATURED_PRIORITY.map((id, index) => [id, CURATED_FEATURED_PRIORITY.length - index])
-    );
+    const scoreFeaturedItem = (m: TMDBRawItem): number => {
+      const dayIdx = trendingDayRank.get(m.id);
+      const npIdx = nowPlayingRank.get(m.id);
+      const dayBoost = dayIdx !== undefined ? Math.max(30, 220 - dayIdx * 7) : 0;
+      const npBoost = npIdx !== undefined ? Math.max(20, 150 - npIdx * 4) : 0;
+      const weekBoost = trendingWeekIds.has(m.id) ? 50 : 0;
+      const recency = getRecencyBoost(m.release_date);
+      const relVote = (m.vote_count || 0) >= 15 ? (m.vote_average || 0) * 18 : 110;
+      return (m.popularity || 0) + dayBoost + npBoost + weekBoost + recency + relVote;
+    };
 
-    let featuredCandidates = Array.from(featuredMap.values())
-      .filter((m) => {
-        // Exclude obscure titles with virtually no user traffic or votes
-        const isPriority = featuredPriorityMap.has(m.id);
-        const hasDecentEngagement = (m.popularity || 0) >= 30 || (m.vote_count || 0) >= 10;
-        return isPriority || hasDecentEngagement;
-      })
-      .sort((a, b) => {
-        const pA = featuredPriorityMap.get(a.id) || 0;
-        const pB = featuredPriorityMap.get(b.id) || 0;
-        if (pA !== pB) return pB - pA;
+    const featuredShortlist = Array.from(featuredMap.values())
+      .filter((m) => (m.popularity || 0) >= 20 || (m.vote_count || 0) >= 10 || trendingDayRank.has(m.id) || nowPlayingRank.has(m.id))
+      .sort((a, b) => scoreFeaturedItem(b) - scoreFeaturedItem(a))
+      .slice(0, 14);
 
-        // Reliable engagement score: popularity + reliable vote average
-        const relVoteA = (a.vote_count || 0) >= 10 ? (a.vote_average || 0) : 7.0;
-        const relVoteB = (b.vote_count || 0) >= 10 ? (b.vote_average || 0) : 7.0;
-        const scoreA = (a.popularity || 0) + relVoteA * 20;
-        const scoreB = (b.popularity || 0) + relVoteB * 20;
-        return scoreB - scoreA;
-      })
-      .slice(0, 8);
-
-    // Fetch stylized PNG logos concurrently for the top featured items
-    const featuredWithLogos = await mapWithConcurrencyLimit(
-      featuredCandidates,
-      async (raw, idx) => {
+    // Fetch stylized PNG logos concurrently for top shortlist, then select best 8 (preferring items with logos)
+    const shortlistWithLogos = await mapWithConcurrencyLimit(
+      featuredShortlist,
+      async (raw) => {
         const logoPath = await tmdbClient.getTitleLogo(raw.id, "movie");
-        writeStructuredLog(
-          logFileName,
-          `  Featured #${idx + 1} "${raw.title || raw.name}" (TMDB ${raw.id}) -> logo: ${logoPath || "none"}`
-        );
-        return normalizeTMDBItem(raw, "featured", idx + 1, logoPath);
+        return { raw, logoPath };
       },
       3
     );
 
+    const withLogos = shortlistWithLogos.filter((entry) => Boolean(entry.logoPath));
+    const withoutLogos = shortlistWithLogos.filter((entry) => !entry.logoPath);
+    const chosenFeatured = [...withLogos, ...withoutLogos].slice(0, 8);
+
+    const featuredWithLogos = chosenFeatured.map((entry, idx) => {
+      writeStructuredLog(
+        logFileName,
+        `  Featured #${idx + 1} "${entry.raw.title || entry.raw.name}" (TMDB ${entry.raw.id}) -> logo: ${entry.logoPath || "none"}`
+      );
+      return normalizeTMDBItem(entry.raw, "featured", idx + 1, entry.logoPath);
+    });
+
     // --- CATEGORY C: Now Playing / New & Popular ---
-    // From /movie/now_playing + newly released Spider-Man
     writeStructuredLog(logFileName, "Step 2C: Processing Now Playing...");
-    const nowPlayingPool = [
+    const nowPlayingMap = new Map<number, TMDBRawItem>();
+    for (const raw of [
       ...(feeds.now_playing || []),
-    ];
-    // Spider-Man came out: ensure it is in Now Playing at the top!
-    const spidermanNowPlaying = [
-      ...(feeds.priority_marquee_movies || []),
-      ...(feeds.trending_movies || []),
-      ...(feeds.upcoming || []),
-    ].find((m) => m.id === 969681);
-    if (spidermanNowPlaying && !nowPlayingPool.some((m) => m.id === 969681)) {
-      nowPlayingPool.unshift(spidermanNowPlaying);
+      ...(feeds.discover_recent_releases || []).filter((m) => (m.release_date || "") <= todayStr),
+    ]) {
+      if (raw.id && raw.poster_path && !nowPlayingMap.has(raw.id)) {
+        nowPlayingMap.set(raw.id, raw);
+      }
     }
-    const nowPlayingItems: Omit<CatalogItem, "created_at" | "updated_at">[] = (
-      nowPlayingPool || []
-    ).map((raw) => normalizeTMDBItem(raw, "now_playing"));
+    const nowPlayingItems: Omit<CatalogItem, "created_at" | "updated_at">[] = Array.from(
+      nowPlayingMap.values()
+    )
+      .slice(0, 60)
+      .map((raw) => normalizeTMDBItem(raw, "now_playing"));
 
     // --- CATEGORY D: Trending TV Shows ---
     // Premium streaming TV series (filtered against talk shows, news, and soap operas)
@@ -679,23 +724,21 @@ export async function runCatalogSync(
       (raw, idx) => normalizeTMDBItem(raw, "trending_tv", idx + 1)
     );
 
-    // --- CATEGORY E: Upcoming (2025 - 2027) ---
-    // Curated high-anticipation upcoming movies through 2027
+    // --- CATEGORY E: Upcoming (Dynamic Future Releases) ---
     writeStructuredLog(
       logFileName,
-      "Step 2E: Processing Upcoming Movies (2025 - 2027)..."
+      `Step 2E: Processing Upcoming Movies (${todayStr} - ${nextYearEndStr})...`
     );
-    const todayStr = new Date().toISOString().split("T")[0];
     const upcomingPool = [
-      ...(feeds.discover_upcoming_2026 || []),
-      ...(feeds.priority_marquee_movies || []),
+      ...(feeds.discover_upcoming || []),
       ...(feeds.upcoming || []),
+      ...(feeds.priority_marquee_movies || []),
     ];
     const upcomingMap = new Map<number, TMDBRawItem>();
     for (const item of upcomingPool) {
       const isMovie = item.media_type === "movie" || (!item.media_type && item.title);
       const d = item.release_date || item.first_air_date || "";
-      if (item.id && isMovie && item.poster_path && d >= todayStr && d <= "2027-12-31" && !upcomingMap.has(item.id)) {
+      if (item.id && isMovie && item.poster_path && d >= todayStr && d <= nextYearEndStr && !upcomingMap.has(item.id)) {
         upcomingMap.set(item.id, item);
       }
     }
@@ -709,57 +752,17 @@ export async function runCatalogSync(
         }
       }
     }
-    const MARQUEE_PRIORITY: number[] = [
-      1003596, // Avengers: Doomsday
-      1170608, // Dune: Part Three
-      1260649, // Jumanji: Open World
-      1300926, // The Angry Birds Movie 3
-      1421903, // Werwulf
-      1584720, // Recep Ivedik 8: On Tab
-      1492198, // Artificial
-      1417668, // Star Wars: Starfighter
-      911916,  // Spider-Man: Beyond the Spider-Verse
-      1401586, // Sonic the Hedgehog 4
-      1384758, // Ice Age: Boiling Point
-      1440769, // The Beekeeper 2
-      421892,  // Shrek 5
-      1288438, // Godzilla x Kong: Supernova
-      1177369, // The Legend of Zelda
-      953295,  // Voltron
-      1300968, // The Hunger Games: Sunrise on the Reaping
-      1381071, // Godzilla Minus Zero
-      1117898, // The Cat in the Hat
-      1538497, // Hexed
-      1562642, // Ghost Soldier
-      656908,  // Ramayana: Rise of a Legend
-      1567605, // Ebenezer
-      1286656, // I Play Rocky
-      940009,  // Ray Gunn
-      1391239, // The Debut
-      1400336, // Focker-in-Law
-      1131943, // Madden
-      891621,  // Wild Horse Nine
-      1294189, // The Mongoose
-      1657630, // The Awakening
-      1596275, // Drive - The Pretenders
-    ];
-    const marqueePriorityMap = new Map<number, number>(
-      MARQUEE_PRIORITY.map((id, index) => [id, MARQUEE_PRIORITY.length - index])
-    );
 
     const upcomingSorted = Array.from(upcomingMap.values()).sort((a, b) => {
-      const priorityA = marqueePriorityMap.get(a.id) || 0;
-      const priorityB = marqueePriorityMap.get(b.id) || 0;
-      if (priorityA !== priorityB) return priorityB - priorityA;
-      const scoreA = (a.popularity || 0) + (a.vote_average || 0) * 100;
-      const scoreB = (b.popularity || 0) + (b.vote_average || 0) * 100;
+      const scoreA = (a.popularity || 0) + ((a.vote_count || 0) >= 10 ? (a.vote_average || 0) * 50 : 0);
+      const scoreB = (b.popularity || 0) + ((b.vote_count || 0) >= 10 ? (b.vote_average || 0) * 50 : 0);
       if (scoreB !== scoreA) return scoreB - scoreA;
       const dateA = a.release_date || "";
       const dateB = b.release_date || "";
-      return dateB.localeCompare(dateA);
+      return dateA.localeCompare(dateB);
     });
     const upcomingItems: Omit<CatalogItem, "created_at" | "updated_at">[] =
-      upcomingSorted.map((raw, idx) => normalizeTMDBItem(raw, "upcoming", idx + 1));
+      upcomingSorted.slice(0, 80).map((raw, idx) => normalizeTMDBItem(raw, "upcoming", idx + 1));
 
     // --- CATEGORY F: Top Rated ---
     // From /movie/top_rated and /tv/top_rated combined

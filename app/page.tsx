@@ -85,11 +85,15 @@ export default function HomePage() {
     return activeProfile.isKids ? getKidsContent(top10) : top10;
   }, [catalogData, items, activeProfile.isKids]);
 
-  // New & Upcoming Movies (2025 - 2027): all new 2025-2027 releases from upcoming, nowPlaying, syncedMovies
+  // New & Upcoming Movies: dynamically tracks recent & upcoming releases from the live 12-hour sync
   const newMovies = useMemo(() => {
+    const nowYear = new Date().getFullYear();
+    const minReleaseDate = `${nowYear - 1}-01-01`;
+    const maxReleaseDate = `${nowYear + 1}-12-31`;
     const candidates = [
-      ...(catalogData?.upcoming || []),
       ...(catalogData?.nowPlaying || []),
+      ...(catalogData?.upcoming || []),
+      ...(catalogData?.trendingMovies || []),
       ...(catalogData?.allMovies || []),
       ...items.filter((m) => m.media_type === "movie"),
     ];
@@ -100,75 +104,29 @@ export default function HomePage() {
       if (
         (m.media_type === "movie" || !m.name) &&
         m.poster_path &&
-        relDate >= "2025-01-01" &&
-        relDate <= "2027-12-31" &&
+        relDate >= minReleaseDate &&
+        relDate <= maxReleaseDate &&
         !seen.has(m.id)
       ) {
         seen.add(m.id);
         list.push(m);
       }
     }
-    const MARQUEE_ORDER: number[] = [
-      1300968, // The Hunger Games: Sunrise on the Reaping
-      1137888, // The Man with the Bag
-      1078446, // Violent Night 2
-      1379537, // The Gallerist
-      1538497, // Hexed
-      1280115, // Way of the Warrior Kid
-      1595124, // Steps
-      1480665, // The Hunchback, Soul of Paris
-      1588626, // In a Holidaze
-      1551025, // Guarding Stars
-      1400336, // Focker In-Law
-      1457866, // THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH
-      1452168, // Behemoth!
-      1519780, // Diary of a Wimpy Kid Christmas: The Getaway
-      1003596, // Avengers: Doomsday
-      1170608, // Dune: Part Three
-      1260649, // Jumanji: Open World
-      1300926, // The Angry Birds Movie 3
-      1421903, // Werwulf
-      1584720, // Recep Ivedik 8: On Tab
-      1492198, // Artificial
-      1417668, // Star Wars: Starfighter
-      911916,  // Spider-Man: Beyond the Spider-Verse
-      1401586, // Sonic the Hedgehog 4
-      1384758, // Ice Age: Boiling Point
-      1440769, // The Beekeeper 2
-      421892,  // Shrek 5
-      1288438, // Godzilla x Kong: Supernova
-      1177369, // The Legend of Zelda
-      953295,  // Voltron
-      969681,  // Spider-Man: Brand New Day
-      791523,  // Wildwood
-      1381071, // Godzilla Minus Zero
-      1423191, // Resident Evil
-      1596275, // Drive - The Pretenders
-      1101412, // Fall 2: Deadpoint
-      1657630, // The Awakening
-      1294189, // The Mongoose
-      1400940, // Clayface
-      1255833, // Whalefall
-      1562642, // Ghost Soldier
-      656908,  // Ramayana: Rise of a Legend
-      1567605, // Ebenezer
-      1286656, // I Play Rocky
-      940009,  // Ray Gunn
-      1391239, // The Debut
-      1131943, // Madden
-      891621,  // Wild Horse Nine
-    ];
-    const marqueeOrderMap = new Map<number, number>(
-      MARQUEE_ORDER.map((id, index) => [id, MARQUEE_ORDER.length - index])
+    const nowPlayingIds = new Set((catalogData?.nowPlaying || []).map((m) => m.id));
+    const upcomingRank = new Map<number, number>(
+      (catalogData?.upcoming || []).map((m, idx) => [m.id, Math.max(0, 50 - idx)])
     );
     list.sort((a, b) => {
-      const pA = marqueeOrderMap.get(a.id) || 0;
-      const pB = marqueeOrderMap.get(b.id) || 0;
-      if (pA !== pB) return pB - pA;
-      const dateA = a.release_date || "";
-      const dateB = b.release_date || "";
-      if (dateB !== dateA) return dateB.localeCompare(dateA);
-      return (b.popularity || 0) - (a.popularity || 0);
+      const scoreA =
+        (nowPlayingIds.has(a.id) ? 500 : 0) +
+        (upcomingRank.get(a.id) || 0) * 5 +
+        (a.popularity || 0);
+      const scoreB =
+        (nowPlayingIds.has(b.id) ? 500 : 0) +
+        (upcomingRank.get(b.id) || 0) * 5 +
+        (b.popularity || 0);
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return (b.release_date || "").localeCompare(a.release_date || "");
     });
     return activeProfile.isKids ? getKidsContent(list) : list;
   }, [catalogData, items, activeProfile.isKids]);
@@ -322,7 +280,7 @@ export default function HomePage() {
 
           {/* New & Upcoming Movies Carousel */}
           <MediaCarousel
-            title="New & Upcoming Movies (2025 - 2027)"
+            title="New & Upcoming Movies"
             items={newMovies}
             viewAllHref="/new-and-popular"
             onOpenModal={handleOpenModal}

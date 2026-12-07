@@ -46,10 +46,11 @@ export default function MoviesPage() {
     }
 
     // Filter by era (Classics vs Latest)
+    const latestCutoff = `${new Date().getFullYear() - 2}-01-01`;
     if (eraFilter === "classics") {
-      list = list.filter((m) => (m.release_date || "") < "2024-01-01");
+      list = list.filter((m) => (m.release_date || "") < latestCutoff);
     } else if (eraFilter === "latest") {
-      list = list.filter((m) => (m.release_date || "") >= "2024-01-01");
+      list = list.filter((m) => (m.release_date || "") >= latestCutoff);
     }
 
     // Filter by genre
@@ -119,7 +120,7 @@ export default function MoviesPage() {
                   eraFilter === "latest" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-white"
                 }`}
               >
-                2024–2027
+                Latest Releases
               </button>
             </div>
 
