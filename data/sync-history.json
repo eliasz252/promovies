@@ -1,5 +1,74 @@
 [
   {
+    "started_at": "2026-12-19T02:47:20.595Z",
+    "completed_at": "2026-12-19T02:47:23.805Z",
+    "duration_ms": 3211,
+    "status": "success",
+    "total_added": 200,
+    "total_updated": 156,
+    "total_removed": 204,
+    "categories": {
+      "featured": {
+        "category": "featured",
+        "mode": "rebuild",
+        "added": 8,
+        "updated": 0,
+        "removed": 8,
+        "total_active": 8
+      },
+      "top10": {
+        "category": "top10",
+        "mode": "rebuild",
+        "added": 10,
+        "updated": 0,
+        "removed": 10,
+        "total_active": 10
+      },
+      "now_playing": {
+        "category": "now_playing",
+        "mode": "rebuild",
+        "added": 60,
+        "updated": 0,
+        "removed": 60,
+        "total_active": 60
+      },
+      "trending_tv": {
+        "category": "trending_tv",
+        "mode": "rebuild",
+        "added": 60,
+        "updated": 0,
+        "removed": 61,
+        "total_active": 60
+      },
+      "upcoming": {
+        "category": "upcoming",
+        "mode": "upsert_with_soft_delete",
+        "added": 4,
+        "updated": 76,
+        "removed": 6,
+        "total_active": 80
+      },
+      "top_rated": {
+        "category": "top_rated",
+        "mode": "upsert_with_soft_delete",
+        "added": 0,
+        "updated": 80,
+        "removed": 0,
+        "total_active": 80
+      },
+      "trending_movies": {
+        "category": "trending_movies",
+        "mode": "rebuild",
+        "added": 58,
+        "updated": 0,
+        "removed": 59,
+        "total_active": 58
+      }
+    },
+    "error_messages": [],
+    "log_file": "content-sync-2026-12-19.log"
+  },
+  {
     "started_at": "2026-12-18T16:58:37.458Z",
     "completed_at": "2026-12-18T16:58:41.217Z",
     "duration_ms": 3759,
@@ -3243,67 +3312,6 @@
     "started_at": "2026-09-25T10:57:59.657Z",
     "completed_at": "2026-09-25T10:58:00.881Z",
     "duration_ms": 1258,
-    "status": "success",
-    "total_added": 55,
-    "total_updated": 41,
-    "total_removed": 55,
-    "categories": {
-      "featured": {
-        "category": "featured",
-        "mode": "rebuild",
-        "added": 5,
-        "updated": 0,
-        "removed": 5,
-        "total_active": 5
-      },
-      "top10": {
-        "category": "top10",
-        "mode": "rebuild",
-        "added": 10,
-        "updated": 0,
-        "removed": 10,
-        "total_active": 10
-      },
-      "now_playing": {
-        "category": "now_playing",
-        "mode": "rebuild",
-        "added": 20,
-        "updated": 0,
-        "removed": 20,
-        "total_active": 20
-      },
-      "trending_tv": {
-        "category": "trending_tv",
-        "mode": "rebuild",
-        "added": 20,
-        "updated": 0,
-        "removed": 20,
-        "total_active": 20
-      },
-      "upcoming": {
-        "category": "upcoming",
-        "mode": "upsert_with_soft_delete",
-        "added": 0,
-        "updated": 1,
-        "removed": 0,
-        "total_active": 1
-      },
-      "top_rated": {
-        "category": "top_rated",
-        "mode": "upsert_with_soft_delete",
-        "added": 0,
-        "updated": 40,
-        "removed": 0,
-        "total_active": 40
-      }
-    },
-    "error_messages": [],
-    "log_file": "content-sync-2026-09-25.log"
-  },
-  {
-    "started_at": "2026-09-25T10:46:58.730Z",
-    "completed_at": "2026-09-25T10:47:01.634Z",
-    "duration_ms": 2999,
     "status": "success",
     "total_added": 55,
     "total_updated": 41,
