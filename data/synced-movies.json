@@ -70,7 +70,7 @@
     "tmdb_id": 1003598,
     "title": "Avengers: Secret Wars",
     "original_title": "Avengers: Secret Wars",
-    "overview": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU) and the finale of The Multiverse Saga. TBA.",
+    "overview": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU), the finale of The Multiverse Saga, and the sequel to Avengers: Doomsday. TBA.",
     "poster_path": "/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",
     "backdrop_path": "/rytc6Lf4447C0CDncwFa4gxe0vY.jpg",
     "release_date": "2027-12-15",
@@ -131,7 +131,7 @@
     "slug": "avengers-secret-wars-2027",
     "status": "In Production",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1090869,
@@ -1943,7 +1943,7 @@
     "title": "Sonic the Hedgehog 4",
     "original_title": "Sonic the Hedgehog 4",
     "overview": "Just when life in Green Hills seems back to normal, a mysterious hammer-wielding hedgehog named Amy arrives to deliver a warning; Sonic's arch nemesis Dr. Robotnik is alive and planning to rewrite history in order to rule the world. Now it's up to Sonic and his friends, along with Shadow, to embark on a high-speed thrill ride through time to stop Robotnik and his seemingly unstoppable new creation.",
-    "poster_path": "/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg",
+    "poster_path": "/6YdRrbMRRiyEFYM4Nq6J6nYOGlA.jpg",
     "backdrop_path": "/2My6vTecuabZhyIQh9VFBvpz97x.jpg",
     "release_date": "2027-03-11",
     "genres": [
@@ -2005,7 +2005,7 @@
     "slug": "sonic-the-hedgehog-4-2027",
     "status": "Post Production",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-16T20:28:10.940Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1487395,
@@ -2077,14 +2077,16 @@
     "title": "The Exorcist: Martyrs",
     "original_title": "The Exorcist: Martyrs",
     "overview": "Thirteen years ago, New York City detective Julie Miller ended the terror reign of satanic serial killer Father Sunday. The case made her a hero, and she has thrown herself into her work ever since. Now a new killer scrawls her name in an altar boy's blood on the walls of a church crypt, dragging her back into the darkness she believed she had buried with him.",
-    "poster_path": "/it66YNhwNZkKzUlPcMTx6voKq4a.jpg",
+    "poster_path": "/po4sBLwLy5gFmJaVWumsOf3KU5a.jpg",
     "backdrop_path": "/sxQeWzikY9ybw2VRhPXcPz2ng76.jpg",
     "release_date": "2027-03-10",
     "genres": [
-      "Horror"
+      "Horror",
+      "Thriller"
     ],
     "genre_ids": [
-      27
+      27,
+      53
     ],
     "vote_average": 0,
     "vote_count": 0,
@@ -2133,7 +2135,7 @@
     "slug": "the-exorcist-martyrs-2027",
     "status": "Post Production",
     "created_at": "2026-10-10T14:00:39.738Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1497464,
@@ -4920,8 +4922,8 @@
       35,
       14
     ],
-    "vote_average": 8.5,
-    "vote_count": 4,
+    "vote_average": 8.7,
+    "vote_count": 6,
     "runtime": 121,
     "original_language": "en",
     "cast": [
@@ -4967,7 +4969,7 @@
     "slug": "jumanji-open-world-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1300926,
@@ -4992,8 +4994,8 @@
       10751,
       878
     ],
-    "vote_average": 8,
-    "vote_count": 2,
+    "vote_average": 6,
+    "vote_count": 3,
     "runtime": 96,
     "original_language": "en",
     "cast": [
@@ -5039,7 +5041,71 @@
     "slug": "the-angry-birds-movie-3-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
+  },
+  {
+    "id": 1827575,
+    "tmdb_id": 1827575,
+    "title": "Untold: One Giant Upset",
+    "original_title": "Untold: One Giant Upset",
+    "overview": "The story of the greatest upset in Super Bowl history as the New York Giants defeated the undefeated New England Patriots in Super Bowl XLII.",
+    "poster_path": "/3R0iPW2KjkkIP4YGA1ELO9Df5T2.jpg",
+    "backdrop_path": "/xKfmRlZxkoXzgCIZKMMnGj5zPiO.jpg",
+    "release_date": "2026-12-21",
+    "genres": [
+      "Documentary"
+    ],
+    "genre_ids": [
+      99
+    ],
+    "vote_average": 6,
+    "vote_count": 1,
+    "runtime": 92,
+    "original_language": "en",
+    "cast": [
+      {
+        "id": 212727,
+        "name": "Eli Manning",
+        "character": "Self",
+        "profile_path": "/wEWAunt5prhDo4NpGEFXNibiF5K.jpg"
+      },
+      {
+        "id": 1223082,
+        "name": "Michael Strahan",
+        "character": "Self",
+        "profile_path": "/bdXOA1Omme0v7TXt3TrpVKewaVB.jpg"
+      },
+      {
+        "id": 1223657,
+        "name": "Tom Brady",
+        "character": "Self",
+        "profile_path": "/2kL8pFhFBCP5EXbHXnS0Eg5wXLy.jpg"
+      },
+      {
+        "id": 4661982,
+        "name": "Shaun O'Hara",
+        "character": "Self",
+        "profile_path": null
+      },
+      {
+        "id": 6672723,
+        "name": "Justin Tuck",
+        "character": "Self",
+        "profile_path": null
+      },
+      {
+        "id": 2626399,
+        "name": "David Tyree",
+        "character": "Self",
+        "profile_path": null
+      }
+    ],
+    "trailer_url": "https://www.youtube.com/watch?v=z2GG7kWp5P8",
+    "trailer_key": "z2GG7kWp5P8",
+    "slug": "untold-one-giant-upset-2026",
+    "status": "Released",
+    "created_at": "2026-12-22T04:28:58.400Z",
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1630464,
@@ -5120,8 +5186,8 @@
     "genre_ids": [
       35
     ],
-    "vote_average": 4.4,
-    "vote_count": 16,
+    "vote_average": 5,
+    "vote_count": 20,
     "runtime": 86,
     "original_language": "es",
     "cast": [
@@ -5167,7 +5233,7 @@
     "slug": "crappy-birthday-to-you-2026",
     "status": "Released",
     "created_at": "2026-12-18T16:58:53.613Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1393964,
@@ -5318,8 +5384,8 @@
       28,
       18
     ],
-    "vote_average": 3.9,
-    "vote_count": 13,
+    "vote_average": 4.4,
+    "vote_count": 14,
     "runtime": 113,
     "original_language": "hi",
     "cast": [
@@ -5365,7 +5431,7 @@
     "slug": "chor-nikal-ke-bhaga-2-2026",
     "status": "Released",
     "created_at": "2026-12-17T17:22:40.643Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1559982,
@@ -5383,7 +5449,7 @@
       18
     ],
     "vote_average": 7.8,
-    "vote_count": 46,
+    "vote_count": 52,
     "runtime": 99,
     "original_language": "en",
     "cast": [
@@ -5429,7 +5495,7 @@
     "slug": "give-me-some-sugah-2026",
     "status": "Released",
     "created_at": "2026-12-16T20:28:10.940Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1831555,
@@ -5579,7 +5645,7 @@
       12
     ],
     "vote_average": 6.6,
-    "vote_count": 955,
+    "vote_count": 1014,
     "runtime": 152,
     "original_language": "en",
     "cast": [
@@ -5625,7 +5691,7 @@
     "slug": "avengers-doomsday-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:05.004Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1170608,
@@ -5647,7 +5713,7 @@
       28
     ],
     "vote_average": 7.4,
-    "vote_count": 503,
+    "vote_count": 528,
     "runtime": 151,
     "original_language": "en",
     "cast": [
@@ -5661,7 +5727,7 @@
         "id": 505710,
         "name": "Zendaya",
         "character": "Chani",
-        "profile_path": "/cc5gOrkI2vO1sAWynTjCJ1S9qIn.jpg"
+        "profile_path": "/3WdOloHpjtjL96uVOhFRRCcYSwq.jpg"
       },
       {
         "id": 117642,
@@ -5693,7 +5759,7 @@
     "slug": "dune-part-three-2026",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1389765,
@@ -6098,8 +6164,8 @@
     "genre_ids": [
       35
     ],
-    "vote_average": 5,
-    "vote_count": 21,
+    "vote_average": 5.1,
+    "vote_count": 22,
     "runtime": 88,
     "original_language": "tr",
     "cast": [
@@ -6145,7 +6211,7 @@
     "slug": "recep-ivedik-8-part-1-on-tab-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1515392,
@@ -6163,7 +6229,7 @@
       35
     ],
     "vote_average": 6.2,
-    "vote_count": 221,
+    "vote_count": 230,
     "runtime": 103,
     "original_language": "en",
     "cast": [
@@ -6209,7 +6275,7 @@
     "slug": "bad-day-2026",
     "status": "Released",
     "created_at": "2026-12-08T08:44:02.550Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1370191,
@@ -6297,7 +6363,7 @@
       80
     ],
     "vote_average": 7.9,
-    "vote_count": 279,
+    "vote_count": 293,
     "runtime": 126,
     "original_language": "es",
     "cast": [
@@ -6343,7 +6409,7 @@
     "slug": "proxies-2026",
     "status": "Released",
     "created_at": "2026-12-11T13:03:56.791Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1842604,
@@ -6614,7 +6680,7 @@
     "tmdb_id": 1532610,
     "title": "INK",
     "original_title": "INK",
-    "overview": "After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+    "overview": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
     "poster_path": "/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
     "backdrop_path": "/sWtM1GfbjMkcvpj2riGW8QxlTr.jpg",
     "release_date": "2026-12-10",
@@ -6635,7 +6701,7 @@
         "id": 85065,
         "name": "Jack O'Connell",
         "character": "Larry Lamb",
-        "profile_path": "/nctU4J8TwlX6vrPuxnL8epmDjWW.jpg"
+        "profile_path": "/tCzR4clrIkbkijuJBYsNoEuwRDa.jpg"
       },
       {
         "id": 529,
@@ -6659,7 +6725,7 @@
         "id": 14432,
         "name": "Patrick Kennedy",
         "character": "Bernard Shrimsley",
-        "profile_path": "/Aj7lwhi4rYfzP5OZJiem5w72re8.jpg"
+        "profile_path": "/9XDKu09p1TuGdAaLbisa0Lngcmv.jpg"
       },
       {
         "id": 1646779,
@@ -6673,7 +6739,7 @@
     "slug": "ink-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-16T20:28:10.940Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1625106,
@@ -6692,8 +6758,8 @@
       28,
       35
     ],
-    "vote_average": 6.6,
-    "vote_count": 52,
+    "vote_average": 6.5,
+    "vote_count": 55,
     "runtime": 105,
     "original_language": "sv",
     "cast": [
@@ -6739,7 +6805,7 @@
     "slug": "permafrost-2026",
     "status": "Released",
     "created_at": "2026-12-11T04:51:15.473Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1824565,
@@ -7081,7 +7147,7 @@
       18
     ],
     "vote_average": 6.1,
-    "vote_count": 147,
+    "vote_count": 148,
     "runtime": 89,
     "original_language": "en",
     "cast": [
@@ -7127,7 +7193,7 @@
     "slug": "the-gallerist-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1519780,
@@ -7431,7 +7497,7 @@
     "original_title": "Doomsday Avengers",
     "overview": "As an angry and vengeful Zeus threatens to destroy Earth, gods and goddesses from different pantheons are forced to put their differences aside, banning together to save the one place they all call home from the mightiest god in history.",
     "poster_path": "/2ucAjMiy2EKeYot1Oe9JT0t7cvJ.jpg",
-    "backdrop_path": "/l3kHfkK5LaR5qLDSDtVie5tq2C6.jpg",
+    "backdrop_path": "/3fvfpBQKNijmkeO6Q1eN8BeDXrG.jpg",
     "release_date": "2026-12-04",
     "genres": [
       "Action",
@@ -7490,7 +7556,7 @@
     "slug": "doomsday-avengers-2026",
     "status": "Released",
     "created_at": "2026-12-19T02:47:34.562Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1408207,
@@ -7914,7 +7980,7 @@
       9648
     ],
     "vote_average": 7.9,
-    "vote_count": 183,
+    "vote_count": 205,
     "runtime": 120,
     "original_language": "en",
     "cast": [
@@ -7960,7 +8026,7 @@
     "slug": "ray-gunn-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:05.273Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1452168,
@@ -7980,7 +8046,7 @@
       18
     ],
     "vote_average": 7,
-    "vote_count": 50,
+    "vote_count": 51,
     "runtime": 127,
     "original_language": "en",
     "cast": [
@@ -8026,7 +8092,7 @@
     "slug": "behemoth-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-19T02:47:34.562Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1078446,
@@ -8116,7 +8182,7 @@
       14
     ],
     "vote_average": 6.5,
-    "vote_count": 468,
+    "vote_count": 474,
     "runtime": 114,
     "original_language": "en",
     "cast": [
@@ -8162,7 +8228,7 @@
     "slug": "the-man-with-the-bag-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1588626,
@@ -8183,8 +8249,8 @@
       35,
       14
     ],
-    "vote_average": 6.1,
-    "vote_count": 161,
+    "vote_average": 6,
+    "vote_count": 163,
     "runtime": 107,
     "original_language": "en",
     "cast": [
@@ -8230,7 +8296,7 @@
     "slug": "in-a-holidaze-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1827764,
@@ -8518,7 +8584,7 @@
       18
     ],
     "vote_average": 6.6,
-    "vote_count": 212,
+    "vote_count": 216,
     "runtime": 106,
     "original_language": "fr",
     "cast": [
@@ -8564,7 +8630,7 @@
     "slug": "the-hunchback-soul-of-paris-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1732479,
@@ -9119,16 +9185,16 @@
     "release_date": "2026-11-25",
     "genres": [
       "Thriller",
-      "Crime",
-      "Comedy"
+      "Comedy",
+      "Drama"
     ],
     "genre_ids": [
       53,
-      80,
-      35
+      35,
+      18
     ],
     "vote_average": 7.6,
-    "vote_count": 59,
+    "vote_count": 60,
     "runtime": 141,
     "original_language": "en",
     "cast": [
@@ -9174,7 +9240,7 @@
     "slug": "the-further-mis-adventures-of-cliff-booth-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1461490,
@@ -9260,7 +9326,7 @@
       18
     ],
     "vote_average": 7.8,
-    "vote_count": 207,
+    "vote_count": 209,
     "runtime": 107,
     "original_language": "en",
     "cast": [
@@ -9306,7 +9372,7 @@
     "slug": "way-of-the-warrior-kid-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-19T02:47:34.562Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1573791,
@@ -9604,7 +9670,7 @@
       14
     ],
     "vote_average": 7.4,
-    "vote_count": 258,
+    "vote_count": 260,
     "runtime": 107,
     "original_language": "en",
     "cast": [
@@ -9650,7 +9716,7 @@
     "slug": "steps-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1287520,
@@ -10268,7 +10334,7 @@
       12
     ],
     "vote_average": 7.6,
-    "vote_count": 782,
+    "vote_count": 786,
     "runtime": 159,
     "original_language": "en",
     "cast": [
@@ -10314,7 +10380,7 @@
     "slug": "the-hunger-games-sunrise-on-the-reaping-2026",
     "status": "Released",
     "created_at": "2026-10-15T11:25:47.059Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1131943,
@@ -10333,8 +10399,8 @@
       18,
       35
     ],
-    "vote_average": 6.5,
-    "vote_count": 119,
+    "vote_average": 6.4,
+    "vote_count": 120,
     "runtime": 110,
     "original_language": "en",
     "cast": [
@@ -10380,7 +10446,7 @@
     "slug": "madden-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-20T02:30:10.925Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1551025,
@@ -10400,7 +10466,7 @@
       35
     ],
     "vote_average": 6.6,
-    "vote_count": 328,
+    "vote_count": 330,
     "runtime": 109,
     "original_language": "en",
     "cast": [
@@ -10446,7 +10512,7 @@
     "slug": "guarding-stars-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1561834,
@@ -10599,8 +10665,8 @@
       18,
       53
     ],
-    "vote_average": 7.1,
-    "vote_count": 173,
+    "vote_average": 7,
+    "vote_count": 178,
     "runtime": 115,
     "original_language": "en",
     "cast": [
@@ -10646,7 +10712,7 @@
     "slug": "paper-tiger-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1506401,
@@ -11273,7 +11339,7 @@
       35
     ],
     "vote_average": 7.5,
-    "vote_count": 361,
+    "vote_count": 366,
     "runtime": 115,
     "original_language": "en",
     "cast": [
@@ -11319,7 +11385,7 @@
     "slug": "ebenezer-2026",
     "status": "Released",
     "created_at": "2026-10-02T08:00:29.184Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1379486,
@@ -11541,7 +11607,7 @@
       53
     ],
     "vote_average": 6.7,
-    "vote_count": 277,
+    "vote_count": 280,
     "runtime": 126,
     "original_language": "en",
     "cast": [
@@ -11587,7 +11653,7 @@
     "slug": "how-to-rob-a-bank-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1286656,
@@ -11607,7 +11673,7 @@
       36
     ],
     "vote_average": 8.1,
-    "vote_count": 261,
+    "vote_count": 264,
     "runtime": 128,
     "original_language": "en",
     "cast": [
@@ -11653,7 +11719,7 @@
     "slug": "i-play-rocky-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1287365,
@@ -12120,8 +12186,8 @@
       12,
       14
     ],
-    "vote_average": 7.4,
-    "vote_count": 110,
+    "vote_average": 7.3,
+    "vote_count": 112,
     "runtime": 195,
     "original_language": "hi",
     "cast": [
@@ -12167,7 +12233,7 @@
     "slug": "ramayana-rise-of-a-legend-2026",
     "status": "Released",
     "created_at": "2026-10-17T11:32:13.119Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1654940,
@@ -12319,7 +12385,7 @@
       18
     ],
     "vote_average": 8,
-    "vote_count": 107,
+    "vote_count": 109,
     "runtime": 122,
     "original_language": "en",
     "cast": [
@@ -12333,7 +12399,7 @@
         "id": 5171095,
         "name": "Reggie Absolom",
         "character": "Arlo Baker",
-        "profile_path": "/xm5tTBhdtljTh4hugT4ap0HX3Rd.jpg"
+        "profile_path": "/w6sVPpoxQ6veVEzWCPV96nFRHm4.jpg"
       },
       {
         "id": 1289968,
@@ -12365,7 +12431,7 @@
     "slug": "club-kid-2026",
     "status": "Released",
     "created_at": "2026-10-29T15:23:01.000Z",
-    "updated_at": "2026-12-20T16:24:26.773Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1570488,
@@ -12385,7 +12451,7 @@
       18
     ],
     "vote_average": 6.9,
-    "vote_count": 146,
+    "vote_count": 149,
     "runtime": 102,
     "original_language": "en",
     "cast": [
@@ -12431,7 +12497,7 @@
     "slug": "a-dog-s-perfect-christmas-2026",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1816668,
@@ -12578,8 +12644,8 @@
       27,
       28
     ],
-    "vote_average": 7.6,
-    "vote_count": 374,
+    "vote_average": 7.7,
+    "vote_count": 375,
     "runtime": 135,
     "original_language": "ja",
     "cast": [
@@ -12625,7 +12691,7 @@
     "slug": "godzilla-minus-zero-2026",
     "status": "Released",
     "created_at": "2026-10-12T10:08:04.964Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1792170,
@@ -12719,7 +12785,7 @@
       35
     ],
     "vote_average": 7.1,
-    "vote_count": 64,
+    "vote_count": 66,
     "runtime": 108,
     "original_language": "en",
     "cast": [
@@ -12765,7 +12831,7 @@
     "slug": "the-cat-in-the-hat-2026",
     "status": "Released",
     "created_at": "2026-10-29T11:21:28.402Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1813355,
@@ -12787,7 +12853,7 @@
       9648
     ],
     "vote_average": 6.6,
-    "vote_count": 174,
+    "vote_count": 175,
     "runtime": 28,
     "original_language": "en",
     "cast": [
@@ -12833,7 +12899,7 @@
     "slug": "a-story-of-derry-2026",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 891621,
@@ -12990,8 +13056,8 @@
       18,
       80
     ],
-    "vote_average": 6.2,
-    "vote_count": 156,
+    "vote_average": 6.1,
+    "vote_count": 157,
     "runtime": 122,
     "original_language": "es",
     "cast": [
@@ -13037,7 +13103,7 @@
     "slug": "collision-course-2026",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-20T16:24:26.773Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1789549,
@@ -13121,7 +13187,7 @@
       53
     ],
     "vote_average": 6.6,
-    "vote_count": 341,
+    "vote_count": 342,
     "runtime": 99,
     "original_language": "en",
     "cast": [
@@ -13167,7 +13233,7 @@
     "slug": "the-mongoose-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1657630,
@@ -13792,7 +13858,7 @@
       12,
       28
     ],
-    "vote_average": 6,
+    "vote_average": 5.8,
     "vote_count": 24,
     "runtime": 85,
     "original_language": "en",
@@ -13839,7 +13905,7 @@
     "slug": "omega-2026",
     "status": "Released",
     "created_at": "2026-12-08T08:44:02.550Z",
-    "updated_at": "2026-12-19T16:07:04.468Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1496696,
@@ -13858,9 +13924,9 @@
       27,
       53
     ],
-    "vote_average": 7.1,
-    "vote_count": 163,
-    "runtime": 97,
+    "vote_average": 7,
+    "vote_count": 165,
+    "runtime": 99,
     "original_language": "en",
     "cast": [
       {
@@ -13905,7 +13971,7 @@
     "slug": "breeder-2026",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1596275,
@@ -13989,7 +14055,7 @@
       18
     ],
     "vote_average": 7.3,
-    "vote_count": 157,
+    "vote_count": 158,
     "runtime": 97,
     "original_language": "es",
     "cast": [
@@ -14035,7 +14101,7 @@
     "slug": "surviving-hurricane-otis-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-20T02:30:10.925Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1084409,
@@ -14188,8 +14254,8 @@
       10749,
       35
     ],
-    "vote_average": 7.4,
-    "vote_count": 7,
+    "vote_average": 7.7,
+    "vote_count": 8,
     "runtime": 104,
     "original_language": "en",
     "cast": [
@@ -14235,7 +14301,7 @@
     "slug": "love-language-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-19T02:47:34.562Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1375156,
@@ -14319,7 +14385,7 @@
       35
     ],
     "vote_average": 5.5,
-    "vote_count": 253,
+    "vote_count": 255,
     "runtime": 89,
     "original_language": "en",
     "cast": [
@@ -14365,7 +14431,7 @@
     "slug": "ali-g-who-iz-i-2026",
     "status": "Released",
     "created_at": "2026-10-29T11:21:28.402Z",
-    "updated_at": "2026-12-20T16:24:26.773Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1406492,
@@ -14523,7 +14589,7 @@
       18
     ],
     "vote_average": 6.3,
-    "vote_count": 120,
+    "vote_count": 122,
     "runtime": 116,
     "original_language": "en",
     "cast": [
@@ -14569,7 +14635,7 @@
     "slug": "klara-and-the-sun-2026",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1480856,
@@ -14750,7 +14816,7 @@
       35
     ],
     "vote_average": 7.4,
-    "vote_count": 186,
+    "vote_count": 188,
     "runtime": 105,
     "original_language": "en",
     "cast": [
@@ -14796,7 +14862,7 @@
     "slug": "wicker-2026",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1400940,
@@ -14818,7 +14884,7 @@
       878
     ],
     "vote_average": 7.7,
-    "vote_count": 1212,
+    "vote_count": 1219,
     "runtime": 109,
     "original_language": "en",
     "cast": [
@@ -14864,7 +14930,7 @@
     "slug": "clayface-2026",
     "status": "Released",
     "created_at": "2026-09-25T16:08:03.608Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1765072,
@@ -14882,7 +14948,7 @@
       99
     ],
     "vote_average": 8.3,
-    "vote_count": 611,
+    "vote_count": 610,
     "runtime": 175,
     "original_language": "en",
     "cast": [
@@ -14928,7 +14994,7 @@
     "slug": "you-can-see-everything-2026",
     "status": "Released",
     "created_at": "2026-10-15T11:25:47.059Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1561726,
@@ -15278,7 +15344,7 @@
       80
     ],
     "vote_average": 7.1,
-    "vote_count": 103,
+    "vote_count": 110,
     "runtime": 89,
     "original_language": "en",
     "cast": [
@@ -15324,7 +15390,7 @@
     "slug": "the-only-living-pickpocket-in-new-york-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1511171,
@@ -15744,7 +15810,7 @@
       53
     ],
     "vote_average": 7.2,
-    "vote_count": 539,
+    "vote_count": 542,
     "runtime": 106,
     "original_language": "en",
     "cast": [
@@ -15790,7 +15856,7 @@
     "slug": "whalefall-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 848700,
@@ -16014,7 +16080,7 @@
       14
     ],
     "vote_average": 6.6,
-    "vote_count": 729,
+    "vote_count": 730,
     "runtime": 120,
     "original_language": "en",
     "cast": [
@@ -16060,7 +16126,7 @@
     "slug": "street-fighter-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1282159,
@@ -16814,7 +16880,7 @@
       27
     ],
     "vote_average": 6.6,
-    "vote_count": 817,
+    "vote_count": 818,
     "runtime": 93,
     "original_language": "en",
     "cast": [
@@ -16860,7 +16926,7 @@
     "slug": "other-mommy-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1281331,
@@ -17727,7 +17793,7 @@
       27,
       53
     ],
-    "vote_average": 6,
+    "vote_average": 6.1,
     "vote_count": 90,
     "runtime": 103,
     "original_language": "en",
@@ -17774,7 +17840,7 @@
     "slug": "beware-boiuna-2026",
     "status": "Released",
     "created_at": "2026-10-05T09:34:53.124Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1515692,
@@ -17862,7 +17928,7 @@
       53
     ],
     "vote_average": 6.9,
-    "vote_count": 898,
+    "vote_count": 899,
     "runtime": 117,
     "original_language": "en",
     "cast": [
@@ -17908,7 +17974,7 @@
     "slug": "verity-2026",
     "status": "Released",
     "created_at": "2026-09-25T16:08:03.137Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1437195,
@@ -18621,7 +18687,7 @@
       10752
     ],
     "vote_average": 7.7,
-    "vote_count": 400,
+    "vote_count": 403,
     "runtime": 159,
     "original_language": "es",
     "cast": [
@@ -18667,7 +18733,7 @@
     "slug": "la-bola-negra-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1229906,
@@ -18753,7 +18819,7 @@
       53
     ],
     "vote_average": 6.6,
-    "vote_count": 148,
+    "vote_count": 149,
     "runtime": 112,
     "original_language": "en",
     "cast": [
@@ -18799,7 +18865,7 @@
     "slug": "your-mother-your-mother-your-mother-2026",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1578079,
@@ -19272,8 +19338,8 @@
       27,
       53
     ],
-    "vote_average": 6,
-    "vote_count": 82,
+    "vote_average": 5.9,
+    "vote_count": 83,
     "runtime": 80,
     "original_language": "en",
     "cast": [
@@ -19319,7 +19385,7 @@
     "slug": "crawlers-2026",
     "status": "Released",
     "created_at": "2026-10-17T11:32:13.119Z",
-    "updated_at": "2026-12-20T02:30:10.925Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1126097,
@@ -19609,7 +19675,7 @@
       80
     ],
     "vote_average": 6.7,
-    "vote_count": 606,
+    "vote_count": 609,
     "runtime": 110,
     "original_language": "en",
     "cast": [
@@ -19655,7 +19721,7 @@
     "slug": "primetime-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:05.568Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1032863,
@@ -19937,7 +20003,7 @@
       53
     ],
     "vote_average": 7.9,
-    "vote_count": 1583,
+    "vote_count": 1587,
     "runtime": 102,
     "original_language": "en",
     "cast": [
@@ -19977,7 +20043,7 @@
     "slug": "heart-of-the-beast-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:55.354Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1607127,
@@ -20327,7 +20393,7 @@
       10751
     ],
     "vote_average": 7.3,
-    "vote_count": 73,
+    "vote_count": 74,
     "runtime": 81,
     "original_language": "en",
     "cast": [
@@ -20373,7 +20439,7 @@
     "slug": "shaun-the-sheep-the-beast-of-mossy-bottom-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-17T17:22:40.643Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1473148,
@@ -20461,7 +20527,7 @@
       12
     ],
     "vote_average": 7.5,
-    "vote_count": 3038,
+    "vote_count": 3048,
     "runtime": 94,
     "original_language": "en",
     "cast": [
@@ -20507,7 +20573,7 @@
     "slug": "resident-evil-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:47.253Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1433583,
@@ -21527,7 +21593,7 @@
       53
     ],
     "vote_average": 8.1,
-    "vote_count": 982,
+    "vote_count": 986,
     "runtime": 98,
     "original_language": "en",
     "cast": [
@@ -21573,7 +21639,7 @@
     "slug": "runner-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:00.243Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1712451,
@@ -23651,7 +23717,7 @@
       16
     ],
     "vote_average": 8.1,
-    "vote_count": 1737,
+    "vote_count": 1743,
     "runtime": 103,
     "original_language": "en",
     "cast": [
@@ -23697,7 +23763,7 @@
     "slug": "coyote-vs-acme-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:47.897Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1288445,
@@ -23717,7 +23783,7 @@
       53
     ],
     "vote_average": 7.5,
-    "vote_count": 1222,
+    "vote_count": 1226,
     "runtime": 96,
     "original_language": "en",
     "cast": [
@@ -23763,7 +23829,7 @@
     "slug": "mutiny-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:48.827Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1291595,
@@ -23849,7 +23915,7 @@
       80
     ],
     "vote_average": 6.9,
-    "vote_count": 27,
+    "vote_count": 28,
     "runtime": 160,
     "original_language": "zh",
     "cast": [
@@ -23895,7 +23961,7 @@
     "slug": "v-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1482938,
@@ -24047,7 +24113,7 @@
       53
     ],
     "vote_average": 6.9,
-    "vote_count": 2809,
+    "vote_count": 2815,
     "runtime": 100,
     "original_language": "en",
     "cast": [
@@ -24093,7 +24159,7 @@
     "slug": "the-end-of-oak-street-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:47.574Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1564831,
@@ -24956,7 +25022,7 @@
     "original_title": "Spider-Man: Brand New Day",
     "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
     "poster_path": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-    "backdrop_path": "/dzeCorl61ZdxbzfnciUkrc8JSZj.jpg",
+    "backdrop_path": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
     "release_date": "2026-07-29",
     "genres": [
       "Science Fiction",
@@ -24969,7 +25035,7 @@
       12
     ],
     "vote_average": 8.4,
-    "vote_count": 7780,
+    "vote_count": 7787,
     "runtime": 145,
     "original_language": "en",
     "cast": [
@@ -24995,7 +25061,7 @@
         "id": 505710,
         "name": "Zendaya",
         "character": "MJ",
-        "profile_path": "/cc5gOrkI2vO1sAWynTjCJ1S9qIn.jpg"
+        "profile_path": "/3WdOloHpjtjL96uVOhFRRCcYSwq.jpg"
       },
       {
         "id": 1649152,
@@ -25015,7 +25081,7 @@
     "slug": "spider-man-brand-new-day-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:04.397Z",
-    "updated_at": "2026-12-21T20:29:56.294Z",
+    "updated_at": "2026-12-22T04:28:58.400Z",
     "popularity": 9999
   },
   {
@@ -25452,7 +25518,7 @@
       28
     ],
     "vote_average": 7.1,
-    "vote_count": 1087,
+    "vote_count": 1090,
     "runtime": 157,
     "original_language": "ko",
     "cast": [
@@ -25498,7 +25564,7 @@
     "slug": "hope-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:59.609Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1368337,
@@ -25520,7 +25586,7 @@
       14
     ],
     "vote_average": 8,
-    "vote_count": 6220,
+    "vote_count": 6232,
     "runtime": 173,
     "original_language": "en",
     "cast": [
@@ -25566,7 +25632,7 @@
     "slug": "the-odyssey-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:48.244Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1491920,
@@ -25587,8 +25653,8 @@
       35,
       14
     ],
-    "vote_average": 5.8,
-    "vote_count": 60,
+    "vote_average": 5.7,
+    "vote_count": 61,
     "runtime": 106,
     "original_language": "zh",
     "cast": [
@@ -25634,7 +25700,7 @@
     "slug": "kung-fu-soccer-2026",
     "status": "Released",
     "created_at": "2026-10-05T09:34:53.124Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1108427,
@@ -26056,7 +26122,7 @@
       10749
     ],
     "vote_average": 7.2,
-    "vote_count": 1164,
+    "vote_count": 1165,
     "runtime": 107,
     "original_language": "en",
     "cast": [
@@ -26090,7 +26156,7 @@
     "slug": "the-invite-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1315772,
@@ -26116,7 +26182,7 @@
       14
     ],
     "vote_average": 7.5,
-    "vote_count": 1482,
+    "vote_count": 1483,
     "runtime": 90,
     "original_language": "en",
     "cast": [
@@ -26162,7 +26228,7 @@
     "slug": "minions-monsters-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:52.261Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1560520,
@@ -26316,7 +26382,7 @@
       18
     ],
     "vote_average": 7.8,
-    "vote_count": 107,
+    "vote_count": 108,
     "runtime": 197,
     "original_language": "ja",
     "cast": [
@@ -26362,7 +26428,7 @@
     "slug": "all-of-a-sudden-2026",
     "status": "Released",
     "created_at": "2026-12-08T08:44:02.550Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1284465,
@@ -26376,15 +26442,17 @@
     "genres": [
       "Adventure",
       "Drama",
-      "Action"
+      "Action",
+      "Horror"
     ],
     "genre_ids": [
       12,
       18,
-      28
+      28,
+      27
     ],
     "vote_average": 6.7,
-    "vote_count": 701,
+    "vote_count": 704,
     "runtime": 123,
     "original_language": "en",
     "cast": [
@@ -26430,7 +26498,7 @@
     "slug": "the-death-of-robin-hood-2026",
     "status": "Released",
     "created_at": "2026-09-25T16:08:02.438Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1084244,
@@ -26454,7 +26522,7 @@
       12
     ],
     "vote_average": 8.2,
-    "vote_count": 3036,
+    "vote_count": 3039,
     "runtime": 102,
     "original_language": "en",
     "cast": [
@@ -26500,7 +26568,7 @@
     "slug": "toy-story-5-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:02.704Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1564614,
@@ -26574,7 +26642,7 @@
     "title": "Fjord",
     "original_title": "Fjord",
     "overview": "Following the deaths of Mihai's parents, Mihai and Lisbet Gheorghiu leave their life behind in Romania and move with their children to a remote village in Norway, hoping to rebuild their lives near Lisbet's family. There, they grow close to their neighbors, the Halbergs, whose warmth gives them hope for a fresh start. But the fragile peace begins to unravel when the Gheorghiu family’s young daughter, Elia, arrives at school covered in bruises.",
-    "poster_path": "/2U5VsaHRWXu2pNUzBbpJINUoUCU.jpg",
+    "poster_path": "/3PPPIeSdeivjUn3O9RahGiaJ9b8.jpg",
     "backdrop_path": "/rCYzSP07jCA1HuFvrwgaEAPHitT.jpg",
     "release_date": "2026-06-13",
     "genres": [
@@ -26584,7 +26652,7 @@
       18
     ],
     "vote_average": 7.3,
-    "vote_count": 259,
+    "vote_count": 262,
     "runtime": 147,
     "original_language": "ro",
     "cast": [
@@ -26630,7 +26698,7 @@
     "slug": "fjord-2026",
     "status": "Released",
     "created_at": "2026-10-24T12:38:34.660Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1280738,
@@ -26652,7 +26720,7 @@
       53
     ],
     "vote_average": 8.2,
-    "vote_count": 957,
+    "vote_count": 958,
     "runtime": 113,
     "original_language": "zh",
     "cast": [
@@ -26698,7 +26766,7 @@
     "slug": "the-furious-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:19:00.593Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1275779,
@@ -26718,7 +26786,7 @@
       53
     ],
     "vote_average": 7.4,
-    "vote_count": 4242,
+    "vote_count": 4246,
     "runtime": 146,
     "original_language": "en",
     "cast": [
@@ -26764,7 +26832,7 @@
     "slug": "disclosure-day-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:59.978Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1393929,
@@ -27448,7 +27516,7 @@
       878
     ],
     "vote_average": 7,
-    "vote_count": 4370,
+    "vote_count": 4377,
     "runtime": 111,
     "original_language": "en",
     "cast": [
@@ -27494,7 +27562,7 @@
     "slug": "backrooms-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:54.758Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1375646,
@@ -27916,7 +27984,7 @@
       53
     ],
     "vote_average": 8.1,
-    "vote_count": 7077,
+    "vote_count": 7083,
     "runtime": 109,
     "original_language": "en",
     "cast": [
@@ -27962,7 +28030,7 @@
     "slug": "obsession-2026",
     "status": "Released",
     "created_at": "2026-09-24T11:18:51.874Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1127384,
@@ -28456,7 +28524,7 @@
       18
     ],
     "vote_average": 8.5,
-    "vote_count": 4931,
+    "vote_count": 4933,
     "runtime": 128,
     "original_language": "en",
     "cast": [
@@ -28502,7 +28570,7 @@
     "slug": "michael-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1176962,
@@ -29068,7 +29136,7 @@
       35
     ],
     "vote_average": 8.6,
-    "vote_count": 9373,
+    "vote_count": 9381,
     "runtime": 157,
     "original_language": "en",
     "cast": [
@@ -29114,7 +29182,7 @@
     "slug": "project-hail-mary-2026",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1381027,
@@ -30080,7 +30148,7 @@
       53
     ],
     "vote_average": 7.2,
-    "vote_count": 3496,
+    "vote_count": 3498,
     "runtime": 131,
     "original_language": "en",
     "cast": [
@@ -30126,7 +30194,7 @@
     "slug": "the-housemaid-2025",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 83533,
@@ -30148,7 +30216,7 @@
       14
     ],
     "vote_average": 7.6,
-    "vote_count": 4853,
+    "vote_count": 4858,
     "runtime": 198,
     "original_language": "en",
     "cast": [
@@ -30194,7 +30262,7 @@
     "slug": "avatar-fire-and-ash-2025",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 991494,
@@ -30364,7 +30432,7 @@
       10751
     ],
     "vote_average": 7.7,
-    "vote_count": 3808,
+    "vote_count": 3811,
     "runtime": 108,
     "original_language": "en",
     "cast": [
@@ -30410,7 +30478,7 @@
     "slug": "zootopia-2-2025",
     "status": "Released",
     "created_at": "2026-10-10T14:00:39.738Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1481600,
@@ -30842,7 +30910,7 @@
       27
     ],
     "vote_average": 7.6,
-    "vote_count": 4174,
+    "vote_count": 4220,
     "runtime": 150,
     "original_language": "en",
     "cast": [
@@ -30856,7 +30924,7 @@
         "id": 2034418,
         "name": "Jacob Elordi",
         "character": "The Creature",
-        "profile_path": "/9FGS8AGjVNtpWuUeoipYWR23sRZ.jpg"
+        "profile_path": "/mt0Nl8IdUEuDf0Du9aT4fGWxkFp.jpg"
       },
       {
         "id": 27319,
@@ -30888,7 +30956,7 @@
     "slug": "frankenstein-2025",
     "status": "Released",
     "created_at": "2026-12-08T08:44:02.550Z",
-    "updated_at": "2026-12-13T03:23:55.387Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1489187,
@@ -31046,7 +31114,7 @@
       35
     ],
     "vote_average": 7.3,
-    "vote_count": 4727,
+    "vote_count": 4731,
     "runtime": 162,
     "original_language": "en",
     "cast": [
@@ -31092,7 +31160,7 @@
     "slug": "one-battle-after-another-2025",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1317149,
@@ -31230,8 +31298,8 @@
     "title": "Chainsaw Man - The Movie: Reze Arc",
     "original_title": "劇場版 チェンソーマン レゼ篇",
     "overview": "In a world where devils are born from humanity’s fears, Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved. Then, one rainy afternoon, fate leads him to Reze, a mysterious girl working at a small café. With her disarming smile, playful charm, and unexpected kindness, she offers Denji something he has rarely known—a glimpse of an ordinary life beyond bloodshed and chaos.",
-    "poster_path": "/jRCu8F0nypHTj9O2ofVZ42FcPER.jpg",
-    "backdrop_path": "/pQBjQCtldmru3EhWVH83qKfnvPL.jpg",
+    "poster_path": "/crBfxNvvsQV3rATX12EuX4W9ECo.jpg",
+    "backdrop_path": "/2tZkjvB5f4jCq1s8eDNM7Uo3MeK.jpg",
     "release_date": "2025-09-19",
     "genres": [
       "Animation",
@@ -31246,7 +31314,7 @@
       14
     ],
     "vote_average": 8.6,
-    "vote_count": 1384,
+    "vote_count": 1385,
     "runtime": 100,
     "original_language": "ja",
     "cast": [
@@ -31292,7 +31360,7 @@
     "slug": "chainsaw-man-the-movie-reze-arc-2025",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-20T02:30:10.925Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1734379,
@@ -31980,7 +32048,7 @@
       28
     ],
     "vote_average": 6.9,
-    "vote_count": 4384,
+    "vote_count": 4391,
     "runtime": 115,
     "original_language": "en",
     "cast": [
@@ -32026,7 +32094,7 @@
     "slug": "the-fantastic-4-first-steps-2025",
     "status": "Released",
     "created_at": "2026-10-15T11:25:47.059Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1220564,
@@ -32188,7 +32256,7 @@
       28
     ],
     "vote_average": 7.3,
-    "vote_count": 5937,
+    "vote_count": 5938,
     "runtime": 130,
     "original_language": "en",
     "cast": [
@@ -32234,7 +32302,7 @@
     "slug": "superman-2025",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 911430,
@@ -32254,7 +32322,7 @@
       18
     ],
     "vote_average": 7.8,
-    "vote_count": 5203,
+    "vote_count": 5207,
     "runtime": 156,
     "original_language": "en",
     "cast": [
@@ -32300,7 +32368,7 @@
     "slug": "f1-2025",
     "status": "Released",
     "created_at": "2026-10-15T11:25:47.059Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1234821,
@@ -32392,7 +32460,7 @@
       16
     ],
     "vote_average": 7.9,
-    "vote_count": 3456,
+    "vote_count": 3459,
     "runtime": 96,
     "original_language": "en",
     "cast": [
@@ -32438,7 +32506,7 @@
     "slug": "kpop-demon-hunters-2025",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1100988,
@@ -32530,7 +32598,7 @@
       12
     ],
     "vote_average": 7.9,
-    "vote_count": 3322,
+    "vote_count": 3326,
     "runtime": 125,
     "original_language": "en",
     "cast": [
@@ -32576,7 +32644,7 @@
     "slug": "how-to-train-your-dragon-2025",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 541671,
@@ -32734,7 +32802,7 @@
       12
     ],
     "vote_average": 7.2,
-    "vote_count": 3453,
+    "vote_count": 3456,
     "runtime": 170,
     "original_language": "en",
     "cast": [
@@ -32780,7 +32848,7 @@
     "slug": "mission-impossible-the-final-reckoning-2025",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 574475,
@@ -32868,7 +32936,7 @@
       12
     ],
     "vote_average": 7.3,
-    "vote_count": 4544,
+    "vote_count": 4547,
     "runtime": 127,
     "original_language": "en",
     "cast": [
@@ -32914,7 +32982,7 @@
     "slug": "thunderbolts-2025",
     "status": "Released",
     "created_at": "2026-10-29T11:21:28.402Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1233413,
@@ -32936,7 +33004,7 @@
       53
     ],
     "vote_average": 7.5,
-    "vote_count": 5787,
+    "vote_count": 5792,
     "runtime": 138,
     "original_language": "en",
     "cast": [
@@ -32982,7 +33050,7 @@
     "slug": "sinners-2025",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1181107,
@@ -33076,7 +33144,7 @@
       12
     ],
     "vote_average": 6.2,
-    "vote_count": 3527,
+    "vote_count": 3531,
     "runtime": 101,
     "original_language": "en",
     "cast": [
@@ -33122,7 +33190,7 @@
     "slug": "a-minecraft-movie-2025",
     "status": "Released",
     "created_at": "2026-10-17T11:32:13.119Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 447273,
@@ -33414,7 +33482,7 @@
       878
     ],
     "vote_average": 5.9,
-    "vote_count": 3768,
+    "vote_count": 3769,
     "runtime": 119,
     "original_language": "en",
     "cast": [
@@ -33460,7 +33528,7 @@
     "slug": "captain-america-brave-new-world-2025",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1224993,
@@ -33880,7 +33948,7 @@
       12
     ],
     "vote_average": 8.1,
-    "vote_count": 9384,
+    "vote_count": 9390,
     "runtime": 167,
     "original_language": "en",
     "cast": [
@@ -33894,7 +33962,7 @@
         "id": 505710,
         "name": "Zendaya",
         "character": "Chani",
-        "profile_path": "/cc5gOrkI2vO1sAWynTjCJ1S9qIn.jpg"
+        "profile_path": "/3WdOloHpjtjL96uVOhFRRCcYSwq.jpg"
       },
       {
         "id": 933238,
@@ -33926,7 +33994,7 @@
     "slug": "dune-part-two-2024",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1014590,
@@ -34150,7 +34218,7 @@
       10752
     ],
     "vote_average": 8,
-    "vote_count": 13206,
+    "vote_count": 13212,
     "runtime": 181,
     "original_language": "en",
     "cast": [
@@ -34196,7 +34264,7 @@
     "slug": "oppenheimer-2023",
     "status": "Released",
     "created_at": "2026-12-08T22:42:07.806Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 830721,
@@ -34414,7 +34482,7 @@
       12
     ],
     "vote_average": 7.8,
-    "vote_count": 16376,
+    "vote_count": 16385,
     "runtime": 155,
     "original_language": "en",
     "cast": [
@@ -34460,7 +34528,7 @@
     "slug": "dune-2021",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 466272,
@@ -34550,7 +34618,7 @@
       28
     ],
     "vote_average": 8.2,
-    "vote_count": 29793,
+    "vote_count": 29797,
     "runtime": 181,
     "original_language": "en",
     "cast": [
@@ -34596,7 +34664,7 @@
     "slug": "avengers-endgame-2019",
     "status": "Released",
     "created_at": "2026-09-24T11:18:53.906Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 299536,
@@ -34618,7 +34686,7 @@
       878
     ],
     "vote_average": 8.2,
-    "vote_count": 33717,
+    "vote_count": 33725,
     "runtime": 149,
     "original_language": "en",
     "cast": [
@@ -34664,7 +34732,7 @@
     "slug": "avengers-infinity-war-2018",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 354912,
@@ -34822,7 +34890,7 @@
       10749
     ],
     "vote_average": 7.9,
-    "vote_count": 18917,
+    "vote_count": 18920,
     "runtime": 129,
     "original_language": "en",
     "cast": [
@@ -34868,7 +34936,7 @@
     "slug": "la-la-land-2016",
     "status": "Released",
     "created_at": "2026-09-30T11:03:19.293Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 396535,
@@ -34960,7 +35028,7 @@
       18
     ],
     "vote_average": 8.5,
-    "vote_count": 13327,
+    "vote_count": 13329,
     "runtime": 106,
     "original_language": "ja",
     "cast": [
@@ -35006,7 +35074,7 @@
     "slug": "your-name-2016",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 310131,
@@ -35232,7 +35300,7 @@
       878
     ],
     "vote_average": 8.5,
-    "vote_count": 42355,
+    "vote_count": 42357,
     "runtime": 169,
     "original_language": "en",
     "cast": [
@@ -35278,7 +35346,7 @@
     "slug": "interstellar-2014",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 245891,
@@ -35568,7 +35636,7 @@
       12
     ],
     "vote_average": 8.1,
-    "vote_count": 40772,
+    "vote_count": 40787,
     "runtime": 143,
     "original_language": "en",
     "cast": [
@@ -35614,7 +35682,7 @@
     "slug": "the-avengers-2012",
     "status": "Released",
     "created_at": "2026-12-11T04:51:15.473Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 70160,
@@ -35910,7 +35978,7 @@
       80
     ],
     "vote_average": 8.4,
-    "vote_count": 41087,
+    "vote_count": 41091,
     "runtime": 148,
     "original_language": "en",
     "cast": [
@@ -35956,7 +36024,7 @@
     "slug": "inception-2010",
     "status": "Released",
     "created_at": "2026-12-08T08:44:02.550Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 14836,
@@ -36048,7 +36116,7 @@
       10749
     ],
     "vote_average": 6.3,
-    "vote_count": 14987,
+    "vote_count": 14989,
     "runtime": 122,
     "original_language": "en",
     "cast": [
@@ -36094,7 +36162,7 @@
     "slug": "twilight-2008",
     "status": "Released",
     "created_at": "2026-10-13T11:08:49.176Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 45722,
@@ -36176,7 +36244,7 @@
       80
     ],
     "vote_average": 8.5,
-    "vote_count": 37738,
+    "vote_count": 37742,
     "runtime": 152,
     "original_language": "en",
     "cast": [
@@ -36222,7 +36290,7 @@
     "slug": "the-dark-knight-2008",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1726,
@@ -36378,7 +36446,7 @@
       10749
     ],
     "vote_average": 7.1,
-    "vote_count": 5954,
+    "vote_count": 5957,
     "runtime": 136,
     "original_language": "en",
     "cast": [
@@ -36424,7 +36492,7 @@
     "slug": "the-holiday-2006",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 1417,
@@ -36514,7 +36582,7 @@
       80
     ],
     "vote_average": 8.2,
-    "vote_count": 17123,
+    "vote_count": 17129,
     "runtime": 151,
     "original_language": "en",
     "cast": [
@@ -36560,7 +36628,7 @@
     "slug": "the-departed-2006",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 920,
@@ -37052,7 +37120,7 @@
       14
     ],
     "vote_average": 6.7,
-    "vote_count": 7263,
+    "vote_count": 7267,
     "runtime": 100,
     "original_language": "en",
     "cast": [
@@ -37098,7 +37166,7 @@
     "slug": "the-polar-express-2004",
     "status": "Released",
     "created_at": "2026-12-18T16:58:53.613Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 11036,
@@ -37118,7 +37186,7 @@
       18
     ],
     "vote_average": 7.9,
-    "vote_count": 13178,
+    "vote_count": 13179,
     "runtime": 123,
     "original_language": "en",
     "cast": [
@@ -37164,7 +37232,7 @@
     "slug": "the-notebook-2004",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 673,
@@ -37386,7 +37454,7 @@
       35
     ],
     "vote_average": 7.9,
-    "vote_count": 1633,
+    "vote_count": 1635,
     "runtime": 92,
     "original_language": "ja",
     "cast": [
@@ -37432,7 +37500,7 @@
     "slug": "tokyo-godfathers-2003",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 670,
@@ -37452,7 +37520,7 @@
       9648
     ],
     "vote_average": 8.2,
-    "vote_count": 10557,
+    "vote_count": 10569,
     "runtime": 120,
     "original_language": "ko",
     "cast": [
@@ -37498,7 +37566,7 @@
     "slug": "oldboy-2003",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-20T02:30:10.925Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 508,
@@ -37520,7 +37588,7 @@
       18
     ],
     "vote_average": 7.1,
-    "vote_count": 7812,
+    "vote_count": 7815,
     "runtime": 135,
     "original_language": "en",
     "cast": [
@@ -37566,7 +37634,7 @@
     "slug": "love-actually-2003",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 672,
@@ -37856,7 +37924,7 @@
       12
     ],
     "vote_average": 8.5,
-    "vote_count": 19452,
+    "vote_count": 19454,
     "runtime": 125,
     "original_language": "ja",
     "cast": [
@@ -37902,7 +37970,7 @@
     "slug": "spirited-away-2001",
     "status": "Released",
     "created_at": "2026-11-05T10:04:59.933Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 808,
@@ -37928,7 +37996,7 @@
       10751
     ],
     "vote_average": 7.8,
-    "vote_count": 19785,
+    "vote_count": 19789,
     "runtime": 90,
     "original_language": "en",
     "cast": [
@@ -37974,7 +38042,7 @@
     "slug": "shrek-2001",
     "status": "Released",
     "created_at": "2026-10-10T14:00:39.738Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 194,
@@ -38130,7 +38198,7 @@
       9648
     ],
     "vote_average": 7.5,
-    "vote_count": 7593,
+    "vote_count": 7597,
     "runtime": 160,
     "original_language": "en",
     "cast": [
@@ -38176,7 +38244,7 @@
     "slug": "eyes-wide-shut-1999",
     "status": "Released",
     "created_at": "2026-12-09T08:04:20.973Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 509,
@@ -38394,7 +38462,7 @@
       18
     ],
     "vote_average": 8.4,
-    "vote_count": 14526,
+    "vote_count": 14528,
     "runtime": 116,
     "original_language": "it",
     "cast": [
@@ -38440,7 +38508,7 @@
     "slug": "life-is-beautiful-1997",
     "status": "Released",
     "created_at": "2026-12-16T20:28:10.940Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 278,
@@ -38460,7 +38528,7 @@
       80
     ],
     "vote_average": 8.7,
-    "vote_count": 32161,
+    "vote_count": 32169,
     "runtime": 142,
     "original_language": "en",
     "cast": [
@@ -38506,7 +38574,7 @@
     "slug": "the-shawshank-redemption-1994",
     "status": "Released",
     "created_at": "2026-09-24T11:18:57.099Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 9495,
@@ -38770,7 +38838,7 @@
       878
     ],
     "vote_average": 8.2,
-    "vote_count": 15398,
+    "vote_count": 15401,
     "runtime": 137,
     "original_language": "en",
     "cast": [
@@ -38816,7 +38884,7 @@
     "slug": "terminator-2-judgment-day-1991",
     "status": "Released",
     "created_at": "2026-10-05T09:34:53.124Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 771,
@@ -38836,7 +38904,7 @@
       10751
     ],
     "vote_average": 7.5,
-    "vote_count": 13403,
+    "vote_count": 13409,
     "runtime": 103,
     "original_language": "en",
     "cast": [
@@ -38882,7 +38950,7 @@
     "slug": "home-alone-1990",
     "status": "Released",
     "created_at": "2026-12-05T09:05:20.445Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 581,
@@ -39432,7 +39500,7 @@
       12
     ],
     "vote_average": 6.2,
-    "vote_count": 3685,
+    "vote_count": 3687,
     "runtime": 136,
     "original_language": "en",
     "cast": [
@@ -39478,7 +39546,7 @@
     "slug": "dune-1984",
     "status": "Released",
     "created_at": "2026-12-10T01:50:11.027Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 11948,
@@ -39760,7 +39828,7 @@
       18
     ],
     "vote_average": 7.8,
-    "vote_count": 9256,
+    "vote_count": 9260,
     "runtime": 119,
     "original_language": "en",
     "cast": [
@@ -39806,7 +39874,7 @@
     "slug": "rocky-1976",
     "status": "Released",
     "created_at": "2026-10-17T11:32:13.119Z",
-    "updated_at": "2026-12-21T02:48:07.789Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 7340,
@@ -39956,7 +40024,7 @@
       80
     ],
     "vote_average": 8.7,
-    "vote_count": 24231,
+    "vote_count": 24235,
     "runtime": 175,
     "original_language": "en",
     "cast": [
@@ -40002,7 +40070,7 @@
     "slug": "the-godfather-1972",
     "status": "Released",
     "created_at": "2026-12-08T22:42:07.806Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 233651,
@@ -40154,7 +40222,7 @@
       12
     ],
     "vote_average": 8,
-    "vote_count": 13302,
+    "vote_count": 13306,
     "runtime": 149,
     "original_language": "en",
     "cast": [
@@ -40200,7 +40268,7 @@
     "slug": "2001-a-space-odyssey-1968",
     "status": "Released",
     "created_at": "2026-10-21T10:11:36.360Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   },
   {
     "id": 26817,
@@ -40484,7 +40552,7 @@
       14
     ],
     "vote_average": 8.3,
-    "vote_count": 5258,
+    "vote_count": 5260,
     "runtime": 131,
     "original_language": "en",
     "cast": [
@@ -40530,6 +40598,6 @@
     "slug": "it-s-a-wonderful-life-1946",
     "status": "Released",
     "created_at": "2026-12-08T22:42:07.806Z",
-    "updated_at": "2026-12-21T20:29:56.294Z"
+    "updated_at": "2026-12-22T04:28:58.400Z"
   }
 ]
